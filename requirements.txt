@@ -1,0 +1,6 @@
+# Core model, synthetic data and FP32 evaluation. The study used Python 3.13.4
+# with CUDA 12.8 PyTorch wheels. Select the PyTorch index for your hardware.
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.4.3
+Pillow==12.1.1
