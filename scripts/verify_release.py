@@ -27,6 +27,17 @@ OTHER_FILES = {
     "data/synthetic/config.py", "data/synthetic/synthetic_data.py", "results/erf/erf_figure_mean_maps.npz",
     "models/filter_pruning.py", "models/weight_pruning.py", "models/pmslk_model.py",
 }
+OTHER_FILES.update({
+    "docs/figures/Figure_1.pdf",
+    "docs/figures/Figure_2.pdf",
+    "docs/figures/Figure_2.png",
+    "docs/figures/Figure_3.pdf",
+    "docs/figures/Figure_3.png",
+    "docs/figures/Figure_4.pdf",
+    "docs/figures/Figure_4.png",
+    "docs/figures/Figure_5.pdf",
+    "docs/figures/Figure_5.png",
+})
 SEEDS = {1, 10, 11, 100, 110}
 
 

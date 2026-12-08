@@ -19,7 +19,7 @@ Accuracy and macro-F1 in seed files are fractions unless the column name states 
 
 ## Obtain the source images
 
-Download the original datasets under the providers' conditions, then use the SHA-256 of the prepared file to match its assignment. Re-encoding an image changes its file digest. File identity detects exact duplicate bytes and does not establish patient-level independence. No source images, patient identifiers, individual prediction lists, or weight checkpoints are distributed here.
+Download the original datasets under the providers' conditions, then use the SHA-256 of the prepared file to match its assignment. Re-encoding an image changes its file digest. File identity detects exact duplicate bytes and does not establish patient-level independence. Obtain source images from the providers below. This repository includes split assignments and aggregate results. Checkpoint archives are distributed separately through the private GitHub release.
 
 | Dataset | Official access and attribution |
 | --- | --- |
