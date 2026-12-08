@@ -22,7 +22,7 @@ FOLDERS = {
 TABLES = {name: f"{folder}/{name}.csv" for folder, names in FOLDERS.items() for name in names.split()}
 OTHER_FILES = {
     "models/__init__.py", "data/__init__.py", "data/synthetic/__init__.py",
-    "README.md", ".gitattributes", "requirements.txt", "configs/brisc_recipes.json",
+    "README.md", "training.zip", "docs/architecture.png", ".gitattributes", "requirements.txt", "configs/brisc_recipes.json",
     "docs/data_dictionary.md", "scripts/verify_release.py", "scripts/evaluate_brisc.py",
     "data/synthetic/config.py", "data/synthetic/synthetic_data.py", "results/erf/erf_figure_mean_maps.npz",
     "models/filter_pruning.py", "models/weight_pruning.py", "models/pmslk_model.py",
