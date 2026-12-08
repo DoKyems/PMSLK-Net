@@ -1,0 +1,13 @@
+{
+  "data/contract.json": "95d0c5b51d5cf61d6981280eae591146e3fb79c5467de2b1a691e81934fbc87d",
+  "data/development.csv": "b4611446c2ae8ce5c140f95145485b4af0e9ed30c145e658e296bc55c782cfc7",
+  "data/test.csv": "1c7762c28320261c6d6ccbf597a22db266b8719567ace3480c5b04ce2a26c57e",
+  "experiment.json": "1e4933a27735708a29104e77161b3a347ee99ed2d77b78ec0f3d213445aebbf5",
+  "provenance/runtime.json": "3624bd57360bc1623a28f64ee76c46eb243898f9d74411e14829931c7d5bb1a3",
+  "run.py": "ffdf6faecb0c9141900e5e93b0daa02dfb463d68122ac910cd6c8c8f12aa81bd",
+  "snapshot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "snapshot/model.py": "7907cf9cc5835a0a53c029826bc2138c44f9fa05acbcccfe34ce97d134412847",
+  "snapshot/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "snapshot/utils/amp.py": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3",
+  "support.py": "a4e2af066123f23d43bbda6cdc35df41cca7168762004651ea1b52ca6f7e7a21"
+}

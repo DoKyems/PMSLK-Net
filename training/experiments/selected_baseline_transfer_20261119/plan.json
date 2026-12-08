@@ -1,0 +1,907 @@
+{
+  "recipes": {
+    "inception_resnet_v2": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "inception_resnet_v2",
+      "batch_size": 64,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.0045,
+      "weight_decay": 4e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 1.0,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://arxiv.org/pdf/1602.07261",
+        "https://raw.githubusercontent.com/tensorflow/models/master/research/slim/train_image_classifier.py"
+      ],
+      "adaptations": "Batch 64 is a local single-GPU condition. Replace the source exponential decay by validation-loss Plateau. Use the TensorFlow-style RMSProp implementation, with epsilon inside the square root and learning rate inside momentum; this is not torch.optim.RMSprop. Initial LR 0.0045 is a prespecified local tenfold reduction from 0.045, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "densenet121": {
+      "factory": "densenet121",
+      "batch_size": 32,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.0001,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "optimizer": "adamw",
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://doi.org/10.3390/math14061082"
+      ],
+      "adaptations": "Borrow reported scratch AdamW LR1e-4, batch32, constantLR, FP16; retain our architecture/head, noaugmentation/inputprocessing, WD0, max500 and lossSMA5/patience10. Source WD not reported; WD0 is our retained setting, not an attributed value."
+    },
+    "xception": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "xception",
+      "batch_size": 32,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10862681/"
+      ],
+      "adaptations": "Keep the existing BRISC classifier and preprocessing instead of the source head and input processing. WD 0 and epsilon 1e-8 are retained local settings; the source does not establish WD 0 as an optimal value. Constant LR is the specified local schedule; the source reports a fixed initial scratch LR and 30 epochs. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    }
+  },
+  "names": {
+    "inception_resnet_v2": "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family",
+    "densenet121": "adamw_lr1e4_b32",
+    "xception": "xception__adam_lr1e3_b32_medical"
+  },
+  "seeds": [
+    1,
+    10,
+    11,
+    100,
+    110
+  ],
+  "datasets": {
+    "brisc05": {
+      "counts": {
+        "train": 198,
+        "validation": 50,
+        "test": 894
+      },
+      "classes": {
+        "glioma": 0,
+        "meningioma": 1,
+        "no_tumor": 2,
+        "pituitary": 3
+      },
+      "selected_split_fingerprint": "157e211f537ff854d59163fe3cd0a22e4b3d2637671aaa1c220333b64043d022",
+      "train_sha256": "d56a7adb82888c8135c3031f5bf15f319c87180fbfa8f7471f523c104a2628cc",
+      "validation_sha256": "7a3899af146cab56ff32378526351153ba6287c26d8ed70d3893c74d65159b57",
+      "test_sha256": "6f41df172d1e50995c666c53b89798186dcd00aa990766df0601675744352eba"
+    },
+    "brisc10": {
+      "counts": {
+        "train": 397,
+        "validation": 99,
+        "test": 894
+      },
+      "classes": {
+        "glioma": 0,
+        "meningioma": 1,
+        "no_tumor": 2,
+        "pituitary": 3
+      },
+      "selected_split_fingerprint": "277ad45a0897f9831897b5db6f56c21acb5dd81a81d97a21125a4c8f95a5166c",
+      "train_sha256": "df5a844cc77c42f5ca20d50871c164509f18036c2be748e59e9563fa4d5ed4d6",
+      "validation_sha256": "3e334c98e1f28d1afbe3741b0825686cd90a7b90b61ac9b90b28068b51e6f2fd",
+      "test_sha256": "6f41df172d1e50995c666c53b89798186dcd00aa990766df0601675744352eba"
+    },
+    "brisc25": {
+      "counts": {
+        "train": 992,
+        "validation": 248,
+        "test": 894
+      },
+      "classes": {
+        "glioma": 0,
+        "meningioma": 1,
+        "no_tumor": 2,
+        "pituitary": 3
+      },
+      "selected_split_fingerprint": "159af06617fb763f8bdd8c82b27d1b503e6a587d7aa54141a6528b63cf8f66db",
+      "train_sha256": "b5bb7f1336b3ea7e2f73a33642179cb81a5461c2e8bf22abe42cb3298426824d",
+      "validation_sha256": "4037c154a9432054b7723fff0d40c5eae553d4577a8c6ea46a8237c2d7aee4c6",
+      "test_sha256": "6f41df172d1e50995c666c53b89798186dcd00aa990766df0601675744352eba"
+    },
+    "brisc50": {
+      "counts": {
+        "train": 1984,
+        "validation": 496,
+        "test": 894
+      },
+      "classes": {
+        "glioma": 0,
+        "meningioma": 1,
+        "no_tumor": 2,
+        "pituitary": 3
+      },
+      "selected_split_fingerprint": "403a84b90be6a4b27a15009e69fa506992b8b20c2533b42cbaa00189e7ff85e3",
+      "train_sha256": "4c4c29f9e9081e4d90426547b6f7fcea4e03d64c05470e7a1ed7f9664b6b7e77",
+      "validation_sha256": "57375f0f01e418138f57a4703f3fbf5d9bcf30dbc3500850b21ff29f5643ffad",
+      "test_sha256": "6f41df172d1e50995c666c53b89798186dcd00aa990766df0601675744352eba"
+    },
+    "pmram": {
+      "counts": {
+        "train": 938,
+        "validation": 235,
+        "test": 235
+      },
+      "classes": {
+        "glioma": 0,
+        "meningioma": 1,
+        "no_tumor": 2,
+        "pituitary": 3
+      },
+      "selected_split_fingerprint": "b5958fa939f71c1c621027f730e19e6f60a5eae1e47f71962dc42da118796ec0",
+      "train_sha256": "b2422ed090bd63f26ce95b40c39ebfc8aed4be99d3aa3602985b0bcfc453c597",
+      "validation_sha256": "1a77025d16c3bbb180abb5dc3775b9d06482828d20711cd3952dc7f49739e178",
+      "test_sha256": "1a3b8ee1c83d6ccbf2231bb52a8a07a5b43549f1526e40857422f38d0bcb3dd8"
+    },
+    "imagenette2_4class": {
+      "counts": {
+        "train": 3816,
+        "validation": 784,
+        "test": 800
+      },
+      "classes": {
+        "church": 0,
+        "garbagetruck": 1,
+        "golfball": 2,
+        "tench": 3
+      },
+      "selected_split_fingerprint": "70d0ce92f785a435d49b10a3e876862027212398aa653fd321160a3770e491ce",
+      "train_sha256": "78e94379e66bf11079a6deb4dfcfcc2bb913092500aff6a77342f49844b35181",
+      "validation_sha256": "9b2eb890e8148bb87ff4f1c78c1902977ac9f9f38582a881cd387bcd23edbe6b",
+      "test_sha256": "4603f783457e6510bf9126df8ba9f24f044353eb82135dde25d1f16fd0d1e5ec"
+    },
+    "imagewoof2_4class": {
+      "counts": {
+        "train": 3730,
+        "validation": 870,
+        "test": 800
+      },
+      "classes": {
+        "beagle": 0,
+        "goldenretriever": 1,
+        "oldenglishsheepdog": 2,
+        "samoyed": 3
+      },
+      "selected_split_fingerprint": "2de82d948f93cb0aee28eec884e13a38cf331297a21591b41c23e12c02e5ce87",
+      "train_sha256": "b1ef8b2846a455af57bdc735371cd4336faeb71e0deb3583a8d56eab574bea3e",
+      "validation_sha256": "e9606e1bb4ccd33a67015418db29bf23640ce5c2a18b3bdc284c3a23b2172d78",
+      "test_sha256": "85b4a005aec13568d1a07148f54a037765c1d34f27618cfe8a82ba6074a03e4e"
+    }
+  },
+  "jobs": [
+    {
+      "dataset": "brisc05",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc05",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc05",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc05",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc05",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc05",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc05",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc05",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc05",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc05",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc05",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc05",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc05",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc05",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc05",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc10",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc10",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc10",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc10",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc10",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc10",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc10",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc10",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc10",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc10",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc10",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc10",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc10",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc10",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc10",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc25",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc25",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc25",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc25",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc25",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc25",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc25",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc25",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc25",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc25",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc25",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc25",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc25",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc25",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc25",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc50",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc50",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc50",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "brisc50",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc50",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc50",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "brisc50",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc50",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc50",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "brisc50",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc50",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc50",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "brisc50",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc50",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "brisc50",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "pmram",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "pmram",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "pmram",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "pmram",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "pmram",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "pmram",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "pmram",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "pmram",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "pmram",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "pmram",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "pmram",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "pmram",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "pmram",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "pmram",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "pmram",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "imagenette2_4class",
+      "model": "xception",
+      "seed": 110
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 1
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "densenet121",
+      "seed": 1
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "xception",
+      "seed": 1
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 10
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "densenet121",
+      "seed": 10
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "xception",
+      "seed": 10
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 11
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "densenet121",
+      "seed": 11
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "xception",
+      "seed": 11
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 100
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "densenet121",
+      "seed": 100
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "xception",
+      "seed": 100
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "inception_resnet_v2",
+      "seed": 110
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "densenet121",
+      "seed": 110
+    },
+    {
+      "dataset": "imagewoof2_4class",
+      "model": "xception",
+      "seed": 110
+    }
+  ],
+  "brisc_checkpoint_sources": [
+    {
+      "model": "inception_resnet_v2",
+      "seed": 1,
+      "path": "experiments/baseline_cnn_hardware_20261030/outputs/training/inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family/seed_1/best.pt",
+      "sha256": "ba6d397aa8be180c52abe211532a610503c31b7188e385f5fc5b51956560e0b9"
+    },
+    {
+      "model": "inception_resnet_v2",
+      "seed": 10,
+      "path": "experiments/baseline_cnn_hardware_20261030/outputs/training/inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family/seed_10/best.pt",
+      "sha256": "e938ca612940a206865c2205611e6c343200209f99cbfb4e1e7d29b4eec0853c"
+    },
+    {
+      "model": "inception_resnet_v2",
+      "seed": 11,
+      "path": "experiments/baseline_cnn_hardware_20261030/outputs/training/inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family/seed_11/best.pt",
+      "sha256": "ed878b8527accf3e746e76dce68148c88c2c102410d365ee40f6d526b57bf068"
+    },
+    {
+      "model": "inception_resnet_v2",
+      "seed": 100,
+      "path": "experiments/baseline_cnn_hardware_20261030/outputs/training/inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family/seed_100/best.pt",
+      "sha256": "c0f6a275ef7b23ec8976ced2dff0fff9c1f258a677e6e48a68b5f847264c61fa"
+    },
+    {
+      "model": "inception_resnet_v2",
+      "seed": 110,
+      "path": "experiments/baseline_cnn_hardware_20261030/outputs/training/inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family/seed_110/best.pt",
+      "sha256": "7a8650fbc25deaf16604e9f16b6dfb72ddef5c969e35f2838a02edb25a22a748"
+    },
+    {
+      "model": "densenet121",
+      "seed": 1,
+      "path": "experiments/densenet_recipe_sensitivity_20261029/outputs/training/adamw_lr1e4_b32/seed_1/best.pt",
+      "sha256": "c99621c6e071d508fff35240cf610e709f0079d0992b7869121eda1857d61797"
+    },
+    {
+      "model": "densenet121",
+      "seed": 10,
+      "path": "experiments/densenet_recipe_sensitivity_20261029/outputs/training/adamw_lr1e4_b32/seed_10/best.pt",
+      "sha256": "8d5b3d410ed58d709962b42ef297a1fff18cf8e965f3779a8702753bb6e921bb"
+    },
+    {
+      "model": "densenet121",
+      "seed": 11,
+      "path": "experiments/densenet_recipe_sensitivity_20261029/outputs/training/adamw_lr1e4_b32/seed_11/best.pt",
+      "sha256": "9b6cef0986afbd8a2a76a484f4f5ca92e96204f0f1e88ed1401811eb80af79c6"
+    },
+    {
+      "model": "densenet121",
+      "seed": 100,
+      "path": "experiments/densenet_recipe_sensitivity_20261029/outputs/training/adamw_lr1e4_b32/seed_100/best.pt",
+      "sha256": "8336019d20f52156460eecbb109029e65d6223a74db8a7cb1e263a10ea6f881f"
+    },
+    {
+      "model": "densenet121",
+      "seed": 110,
+      "path": "experiments/densenet_recipe_sensitivity_20261029/outputs/training/adamw_lr1e4_b32/seed_110/best.pt",
+      "sha256": "b287d7cc4b204adbeff2ff8b09b72bc88cb9bc595f16e8a0e351dfaeffcd6669"
+    },
+    {
+      "model": "xception",
+      "seed": 1,
+      "path": "experiments/baseline_cnn_sensitivity_20261029/outputs/training/xception__adam_lr1e3_b32_medical/seed_1/best.pt",
+      "sha256": "8ff5408a15e2afb28952773fef7e970d5eb5fa173949dcc26ca5e20b8a948b17"
+    },
+    {
+      "model": "xception",
+      "seed": 10,
+      "path": "experiments/baseline_cnn_sensitivity_20261029/outputs/training/xception__adam_lr1e3_b32_medical/seed_10/best.pt",
+      "sha256": "ee16758b2f3db84f72f2ebc21005ecd7ff6cd933219da75f619b60882da7a3b6"
+    },
+    {
+      "model": "xception",
+      "seed": 11,
+      "path": "experiments/baseline_cnn_sensitivity_20261029/outputs/training/xception__adam_lr1e3_b32_medical/seed_11/best.pt",
+      "sha256": "3165d07fcc4b079f677101264d39c95bcebd35f440e9761b7a2f0d1e1b95bbcd"
+    },
+    {
+      "model": "xception",
+      "seed": 100,
+      "path": "experiments/baseline_cnn_sensitivity_20261029/outputs/training/xception__adam_lr1e3_b32_medical/seed_100/best.pt",
+      "sha256": "523c78a6b1067f4c37a2257b3fd37ff96d2d13d6b4390b78b831c49a375d6a16"
+    },
+    {
+      "model": "xception",
+      "seed": 110,
+      "path": "experiments/baseline_cnn_sensitivity_20261029/outputs/training/xception__adam_lr1e3_b32_medical/seed_110/best.pt",
+      "sha256": "eba5577c0ed5e10dc66e1c3683377c3917be26c03da6355555f61270a38ef646"
+    }
+  ],
+  "source_hashes": {
+    "experiments/baseline_cnn_hardware_20261030/run.py": "6cdf6472b078e7eea6fd39f005dbdbb0e98124ad385fb4fa6e060d7ca6fd93d1",
+    "experiments/baseline_cnn_hardware_20261030/provenance/seal.json": "2b183a7c975932f74673e53853ce1a64c7966f85c958feec14a6cd70e8bc263d",
+    "experiments/baseline_cnn_hardware_20261030/experiment.json": "89638f7a14c788ae50a891a2b676d3ec1ffbc4b7d9ed455d3181c4a353a98331",
+    "experiments/densenet_recipe_sensitivity_20261029/run.py": "bf681761c75b51f2e3fb0ce2520d3a9dcf5705ca97a8d014a8312220d3ac442c",
+    "experiments/densenet_recipe_sensitivity_20261029/provenance/seal.json": "625aec6d52abb082b9c4ef9a3a4727a19f5efe739351a6e6d2f8fee0bb8fdc8c",
+    "experiments/densenet_recipe_sensitivity_20261029/experiment.json": "6fe375e3351629cece8b7621bc1fa792f134acf083f68ee2a46c069a1ad7c541",
+    "experiments/baseline_cnn_sensitivity_20261029/run.py": "a982c0bd4e2423fce35eb5f24485733a07e515908ff5361607db50a12d7e8d5a",
+    "experiments/baseline_cnn_sensitivity_20261029/provenance/seal.json": "66f97095e1d0da269b7743fb2305e32f46c17ac8291d725825ea3d12a33b2b79",
+    "experiments/baseline_cnn_sensitivity_20261029/experiment.json": "6d5d1f8c15b3b10bd21e77d2cc7fe75752dd0c193c3e667bdd598db12cd6e7fe",
+    "tools/train.py": "7ac448e68ee7623c29b8905979b68f97bb3a54ebdaa181bcba07b69878daaf32",
+    "tools/analyze_erf.py": "b9a98d56779d79cdc64906f8aee3e394dc0cc7b854e68758501bb489fa93b5dc",
+    "tools/analyze_erf_28.py": "d36374558435640e9b412efb90711b5ceaa1ed948164ee291633d5cd4c5406c9",
+    "utils/amp.py": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3",
+    "results/integration_20261101/supplementary_best_test_comparison.csv": "1d89947d479ec8fe3c96fcd33a505f43411c6e5a26a5a7a313f49050238a5e90"
+  },
+  "scripts": {
+    "common.py": "69cf945f570cf7d1e50f2581438f06bc334c82345189846c3ce3e8b4b76e1b5a",
+    "prepare.py": "594ce9fefa43775aa1191311d1b9803a5eb575cea745a616013ee050b65387ab",
+    "run.py": "acd7ff6deb1b36bc43ff6dfa3c82f1baa2e60d76d00ccd8f241885eb60f4f97d",
+    "erf.py": "fa786561e75bb9b2395e8f87b235130e73e26df92021e766662891092fee54a9"
+  },
+  "selection": "BRISC highest five-seed mean test accuracy among evaluated settings; fixed on all follow-up sets"
+}

@@ -1,0 +1,91 @@
+{
+  "experiment_id": "global_pruning_no_stem_20261031",
+  "purpose": "Controlled stem-excluded global magnitude pruning ablation; preserve original dense checkpoints and retraining recipe. Stem remains trainable during retraining.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "float16",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "Same original dense parents, same retraining recipe, two declared pruning target sets.",
+    "automatic_retry": false,
+    "nonfinite_policy": "abort nonfinite forward loss/logits/state and preserve attempt; FP16 gradient overflow follows original GradScaler skip-and-rescale behavior",
+    "test_policy": "Evaluate all two declared conditions after all ten validation-selected checkpoints are frozen. No condition or seed selection by test.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training",
+    "warmup_policy": "No warmup; original common PMSLK retraining protocol.",
+    "input_policy": "RGB224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "global_conv_all_no_stem": {
+      "target_kernels": null
+    },
+    "global_spatial_3_9_15_no_stem": {
+      "target_kernels": [
+        3,
+        9,
+        15
+      ]
+    }
+  },
+  "priority_order": [
+    "global_conv_all_no_stem",
+    "global_spatial_3_9_15_no_stem"
+  ],
+  "retraining": {
+    "factory": "pmslk_net",
+    "batch_size": 64,
+    "epochs": 500,
+    "drop_path_rate": null,
+    "clip_grad_norm": null,
+    "decay_policy": "all_parameters",
+    "training_precision": "float16",
+    "early_stopping": {
+      "enabled": true,
+      "monitor": "val_loss",
+      "mode": "min",
+      "patience": 10,
+      "min_delta": 0.0,
+      "window": 5
+    },
+    "checkpoint_selection": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "min_delta": 0.0
+    },
+    "lr": 0.0001,
+    "schedule": {
+      "warmup_epochs": 0,
+      "warmup_start_value": 0.0,
+      "kind": "constant"
+    },
+    "optimizer": "adamw",
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "sources": [],
+    "adaptations": "Retain original PMSLK new AdamW lr1e-4,WD0,batch64,constantLR,fixed masks; this recipe is identical across all initial-training candidates."
+  },
+  "removed_weights": 6690816,
+  "excluded_prefixes": [
+    "stem."
+  ],
+  "new_training_stages": 10,
+  "total_pipelines": 10,
+  "test_policy": "Evaluate all two declared conditions after all ten validation-selected checkpoints are frozen. No condition or seed selection by test."
+}

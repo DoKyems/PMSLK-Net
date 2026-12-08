@@ -1,0 +1,18 @@
+{
+  "data/contract.json": "95d0c5b51d5cf61d6981280eae591146e3fb79c5467de2b1a691e81934fbc87d",
+  "data/development.csv": "b4611446c2ae8ce5c140f95145485b4af0e9ed30c145e658e296bc55c782cfc7",
+  "data/test.csv": "1c7762c28320261c6d6ccbf597a22db266b8719567ace3480c5b04ce2a26c57e",
+  "experiment.json": "06ec7b187bd87b84274eb5718ffae318d28a944ecaeba4bbd19cdfb32ef3f749",
+  "provenance/runtime.json": "3624bd57360bc1623a28f64ee76c46eb243898f9d74411e14829931c7d5bb1a3",
+  "run.py": "d051f01f00b6b55e10690f87427d3b020d0a6d7bb6e25b33b0763332f82290a8",
+  "snapshot/models/model_zoo.py": "e76479c6801c57552cfda72a33c1d21d34bdfa36562ba1b14690ef672bbdda9a",
+  "snapshot/third_party/SLaK/cutlass/examples/19_large_depthwise_conv2d_torch_extension/depthwise_conv2d_implicit_gemm.py": "ebdebb14336855da303dfa3461a9ad2e200830cb0346e1072aea2dee5b4e7bf1",
+  "snapshot/third_party/SLaK/cutlass/LICENSE.txt": "665b7956363c9bfa894c7e16023e3bcebb88ae5b2f6a57df32ef5a256092820f",
+  "snapshot/third_party/SLaK/funcs.py": "fc35099f3434b252fe38de914c880e9c64356c57edcb4f52d5194cfbd64b0214",
+  "snapshot/third_party/SLaK/LICENSE": "63e8210e6bf3e8c032dc0c69b1d1d2e3ab72c14b02cabcc0dada2618bb188b97",
+  "snapshot/third_party/SLaK/models/SLaK.py": "ace03725b2763506417d5018cb6e7979ebe5190f0570bd12787c7e8c72a3d135",
+  "snapshot/third_party/SLaK/sparse_core.py": "1448abd4f91382c116f3477a7fbd9d0609d9ab40b6c6e1c3c0314d4e04912b79",
+  "snapshot/third_party/UniRepLKNet/LICENSE": "5ad8c213095c573921d7388edf93f6a9f54490b8ebf3b165ae8ef1947cf70846",
+  "snapshot/third_party/UniRepLKNet/unireplknet.py": "d58c5b1aed157a3407d1af55bd25c0239fe7ab9c8de1fb24ebd1ebc2b569d68e",
+  "snapshot/utils/amp.py": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3"
+}

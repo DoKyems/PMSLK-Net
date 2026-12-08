@@ -1,0 +1,17 @@
+{
+  "dataset": "brisc2025_test_dedup_v2",
+  "pairs": ["20_40", "50_70", "80_90", "95_98"],
+  "new_pairs": ["20_40", "80_90", "95_98"],
+  "seeds": [1, 10, 11, 100, 110],
+  "paired_reference": "experiments/filter_pruning_20261121/outputs",
+  "reference_identity": "9152b0bbff2d4266eb54184299bf522b2bc5c7e72366077278092089afa407bc",
+  "unstructured_evaluations": {
+    "20_40": "results/lower_pruning/final_2040_20260915_1240",
+    "50_70": "results/main_sweep/eval_20260914_full50_v2",
+    "80_90": "results/main_sweep/eval_20260914_full50_v2",
+    "95_98": "results/main_sweep/eval_20260914_full50_v2"
+  },
+  "rationale": "Four fixed branch targets from the manuscript grid cover mild, representative, strong and extreme pruning. All five paired seeds and all four levels are reported.",
+  "rounding": "For each stage and kernel, remove the nearest integer to (original output width times target percent / 100); all tested branches retain filters.",
+  "outcomes": ["test accuracy", "test macro-F1", "paired differences in percentage points", "retained scalar positions", "physical parameters", "dense convolution and linear MACs per image at RGB224"]
+}

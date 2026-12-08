@@ -51,6 +51,12 @@ def verify_hashes():
         require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
         seen.add(name)
     require(seen == expected, f"Missing manifest entries: {sorted(expected - seen)}")
+    import zipfile
+    with zipfile.ZipFile(ROOT / 'training.zip') as source:
+        for name in source.namelist():
+            if not name.startswith('training/') or '..' in Path(name).parts:
+                raise ValueError('Invalid training archive path')
+            require((ROOT / name).is_file() and hashlib.sha256(source.read(name)).digest() == hashlib.sha256((ROOT / name).read_bytes()).digest(), name)
     return len(seen)
 
 

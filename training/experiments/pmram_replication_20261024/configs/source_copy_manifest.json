@@ -1,0 +1,104 @@
+[
+  {
+    "relative_path": "models/__init__.py",
+    "source": "models/__init__.py",
+    "sha256": "a614293786771e9a5a90498865093e46eabd113808b3c7b090e1feab04acc924",
+    "recorded_sha256": "a614293786771e9a5a90498865093e46eabd113808b3c7b090e1feab04acc924"
+  },
+  {
+    "relative_path": "models/model_zoo.py",
+    "source": "models/model_zoo.py",
+    "sha256": "316ea0e60bc0ce512ada258036cb7b5f286569b645e3f4d62010f82831433358",
+    "recorded_sha256": "316ea0e60bc0ce512ada258036cb7b5f286569b645e3f4d62010f82831433358"
+  },
+  {
+    "relative_path": "tools/__init__.py",
+    "source": "tools/__init__.py",
+    "sha256": "da8bdf04013d4c61737a2c5add9c8f394c88c8db85ed722a5b67f840bc127413",
+    "recorded_sha256": "da8bdf04013d4c61737a2c5add9c8f394c88c8db85ed722a5b67f840bc127413"
+  },
+  {
+    "relative_path": "tools/train.py",
+    "source": "tools/train.py",
+    "sha256": "7ac448e68ee7623c29b8905979b68f97bb3a54ebdaa181bcba07b69878daaf32",
+    "recorded_sha256": "7ac448e68ee7623c29b8905979b68f97bb3a54ebdaa181bcba07b69878daaf32"
+  },
+  {
+    "relative_path": "tools/prune.py",
+    "source": "tools/prune.py",
+    "sha256": "bee3fd245a4d2aa19cc697d762dc18930b3a213d102cb022162c0d4ea3dd4e3b",
+    "recorded_sha256": "bee3fd245a4d2aa19cc697d762dc18930b3a213d102cb022162c0d4ea3dd4e3b"
+  },
+  {
+    "relative_path": "tools/retrain.py",
+    "source": "tools/retrain.py",
+    "sha256": "f262bacdfe83f1430a21e0749a39d693b562e66b428bfbc827334fa67f52451d",
+    "recorded_sha256": "f262bacdfe83f1430a21e0749a39d693b562e66b428bfbc827334fa67f52451d"
+  },
+  {
+    "relative_path": "configs/__init__.py",
+    "source": "configs/__init__.py",
+    "sha256": "f043ee0289e29086bbe67e4707760d533ddcc01aa1e8932f1189a7ef1f7dd113",
+    "recorded_sha256": "f043ee0289e29086bbe67e4707760d533ddcc01aa1e8932f1189a7ef1f7dd113"
+  },
+  {
+    "relative_path": "configs/brisc2025.py",
+    "source": "configs/brisc2025.py",
+    "sha256": "82078a917d1295f13829ed4b946ed94c0154f2dd8afc663371fb0425edb5e67f",
+    "recorded_sha256": "82078a917d1295f13829ed4b946ed94c0154f2dd8afc663371fb0425edb5e67f"
+  },
+  {
+    "relative_path": "configs/retraining.py",
+    "source": "configs/retraining.py",
+    "sha256": "2ebeba186a4312df89dfadaabe08d9cf53744b9ba47cb62b2585e4200706fe3f",
+    "recorded_sha256": "2ebeba186a4312df89dfadaabe08d9cf53744b9ba47cb62b2585e4200706fe3f"
+  },
+  {
+    "relative_path": "utils/__init__.py",
+    "source": "utils/__init__.py",
+    "sha256": "265e91df149c6692895711bf636df1db9d981099567a0647a5f92ebb294b5d22",
+    "recorded_sha256": "265e91df149c6692895711bf636df1db9d981099567a0647a5f92ebb294b5d22"
+  },
+  {
+    "relative_path": "utils/runtime.py",
+    "source": "utils/runtime.py",
+    "sha256": "f0c384f2645f1ca4601677c30c678e7a16e3b13320f2007c2106b879ad34a46a",
+    "recorded_sha256": "f0c384f2645f1ca4601677c30c678e7a16e3b13320f2007c2106b879ad34a46a"
+  },
+  {
+    "relative_path": "utils/checkpointing.py",
+    "source": "utils/checkpointing.py",
+    "sha256": "a6686a25e630edc5f666fa432f47cf36e8be94d3c255a0bdfb76f85383261953",
+    "recorded_sha256": "a6686a25e630edc5f666fa432f47cf36e8be94d3c255a0bdfb76f85383261953"
+  },
+  {
+    "relative_path": "utils/amp.py",
+    "source": "utils/amp.py",
+    "sha256": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3",
+    "recorded_sha256": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3"
+  },
+  {
+    "relative_path": "utils/process_supervision.py",
+    "source": "utils/process_supervision.py",
+    "sha256": "d22332673cab3fdf8fad0523204b1e0922da131021ed3740e8feb75c0b9246d1",
+    "recorded_sha256": "d22332673cab3fdf8fad0523204b1e0922da131021ed3740e8feb75c0b9246d1"
+  },
+  {
+    "relative_path": "requirements.txt",
+    "source": "requirements.txt",
+    "sha256": "20c155145022408a6c898924aacde30e14146741546e7a1126cf8fafbe1dcf68",
+    "recorded_sha256": "20c155145022408a6c898924aacde30e14146741546e7a1126cf8fafbe1dcf68"
+  },
+  {
+    "relative_path": "configs/reference_submission_protocol.json",
+    "source": "configs/submission_protocol.json",
+    "sha256": "f284ffd422f0c25ff102cf476f20b87b0d9c9573c7dd881a73bb53275ef91157",
+    "recorded_sha256": "f284ffd422f0c25ff102cf476f20b87b0d9c9573c7dd881a73bb53275ef91157"
+  },
+  {
+    "relative_path": "data/provenance/brisc_raw_pixel_hashes.csv",
+    "source": "experiments/pmram_replication_20261024/data/provenance/brisc_raw_pixel_hashes.csv",
+    "sha256": "41f9ea262c29282e72af3cb4554b03149eb35294d8756dfa5a6f27218f62be8c",
+    "recorded_sha256": "c161d4586b48a58dd612b7022503a27217c4c9f18cccf2ccf6e0639e024f4328"
+  }
+]

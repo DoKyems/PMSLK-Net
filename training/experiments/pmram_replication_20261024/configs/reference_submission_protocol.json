@@ -1,0 +1,132 @@
+{
+  "protocol_status": "Current manuscript experiment specification",
+  "source_project": "desktop_MSLKNet_only",
+  "main_model": "MSLKNet",
+  "architecture_variant": "rgb_single_3x3_stride2_stage1_v1",
+  "total_parameters": 10845028,
+  "stem": {
+    "kernel": 3,
+    "stride": 2,
+    "channels": 96,
+    "normalization": "BatchNorm2d",
+    "activation": "GELU"
+  },
+  "stage_widths": [
+    96,
+    192,
+    384
+  ],
+  "stage_branch_kernels": [
+    3,
+    9,
+    15
+  ],
+  "projection_strides": [
+    1,
+    2,
+    2
+  ],
+  "head": "GAP + Linear(384,4)",
+  "residual_shortcuts": false,
+  "dataset_name": "brisc2025_test_dedup_v2",
+  "dataset_fingerprint": "97c210041db9e015d2e9c57a8bc1bdfe32971b498b74cd7ff0000ce793369dae",
+  "dataset_source_train": 4962,
+  "train_images": 3969,
+  "validation_images": 993,
+  "test_images": 894,
+  "split_seed": 42,
+  "training_seeds": [
+    1,
+    10,
+    11,
+    100,
+    110
+  ],
+  "pruning_ratios_percent": [
+    [
+      20,
+      40
+    ],
+    [
+      30,
+      50
+    ],
+    [
+      40,
+      60
+    ],
+    [
+      50,
+      70
+    ],
+    [
+      50,
+      80
+    ],
+    [
+      60,
+      80
+    ],
+    [
+      60,
+      90
+    ],
+    [
+      70,
+      90
+    ],
+    [
+      80,
+      90
+    ],
+    [
+      89,
+      96
+    ],
+    [
+      95,
+      98
+    ],
+    [
+      97,
+      99
+    ]
+  ],
+  "primary_ratio_percent": [
+    50,
+    70
+  ],
+  "pruning_targets": "Independently rank every stage 9x9 and 15x15 Conv2d weight tensor; stem and 3x3 branches remain dense.",
+  "retraining": {
+    "optimizer": "new AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0,
+    "fixed_masks": true
+  },
+  "dense_training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "batch_size": 64,
+    "max_epochs": 500
+  },
+  "checkpoint_selection": "lowest raw validation loss",
+  "early_stopping": "five-epoch moving average validation loss, patience 10",
+  "precision": "AMP FP16 training with FP32 master parameters; FP32 validation/test",
+  "baseline_models": [
+    "convnext_pico",
+    "deit_tiny_patch16_224",
+    "densenet121",
+    "efficientnetb0",
+    "inception_next_tiny",
+    "inception_resnet_v2",
+    "mobilenetv2",
+    "mobilevitv2_100",
+    "resnet18",
+    "slak_t",
+    "swin_tiny",
+    "tiny_vit_5m_224",
+    "unireplknet_p",
+    "xception"
+  ]
+}

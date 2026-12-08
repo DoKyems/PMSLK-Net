@@ -1,0 +1,236 @@
+{
+  "experiment_id": "pmslk_recipe_sensitivity_20261030",
+  "purpose": "Sensitivity of the canonical PMSLK full dense-prune-retrain pipeline to three initial-training recipes. No change to original results or manuscript.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "float16",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "Three declared dense-stage sensitivity settings, each followed by the original fixed 50/70 pruning and retraining protocol.",
+    "automatic_retry": false,
+    "nonfinite_policy": "abort nonfinite forward loss/logits/state and preserve attempt; FP16 gradient overflow follows original GradScaler skip-and-rescale behavior",
+    "test_policy": "Freeze settings by mean five-seed minimum retrained validation CE, including the original 50/70 control, before new test predictions.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training",
+    "warmup_policy": "No warmup; retain original PMSLK protocol and DenseNet SGD reference.",
+    "input_policy": "RGB224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "pmslk__adamw_lr1e4": {
+      "factory": "pmslk_net",
+      "batch_size": 64,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.0001,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "optimizer": "adamw",
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [],
+      "adaptations": "Local sensitivity condition: reduce original PMSLK dense LR from 1e-3 to 1e-4 while keeping AdamW, batch64, WD0, constantLR. This is not a published PMSLK recommendation."
+    },
+    "pmslk__sgd_lr1e1": {
+      "factory": "pmslk_net",
+      "batch_size": 64,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.1,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "optimizer": "sgd",
+      "weight_decay": 0.0001,
+      "momentum": 0.9,
+      "nesterov": true,
+      "sources": [
+        "https://openaccess.thecvf.com/content_cvpr_2017/html/Huang_Densely_Connected_Convolutional_CVPR_2017_paper.html",
+        "https://github.com/liuzhuang13/DenseNet/blob/master/train.lua"
+      ],
+      "adaptations": "Transfer DenseNet CIFAR/SVHN SGD/Nesterov0.9,WD1e-4,batch64 as an alternative optimizer family for PMSLK, not a claimed optimum. Retain BRISC input/data/earlystop/precision. Plateau factor0.1/patience3/minLR1e-6 is local. Initial LR0.1 follows the source recipe."
+    },
+    "pmslk__sgd_lr1e2": {
+      "factory": "pmslk_net",
+      "batch_size": 64,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.01,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "optimizer": "sgd",
+      "weight_decay": 0.0001,
+      "momentum": 0.9,
+      "nesterov": true,
+      "sources": [
+        "https://openaccess.thecvf.com/content_cvpr_2017/html/Huang_Densely_Connected_Convolutional_CVPR_2017_paper.html",
+        "https://github.com/liuzhuang13/DenseNet/blob/master/train.lua"
+      ],
+      "adaptations": "Transfer DenseNet CIFAR/SVHN SGD/Nesterov0.9,WD1e-4,batch64 as an alternative optimizer family for PMSLK, not a claimed optimum. Retain BRISC input/data/earlystop/precision. Plateau factor0.1/patience3/minLR1e-6 is local. Initial LR0.01 is a local one-decade lower alternative to source LR0.1."
+    }
+  },
+  "retraining": {
+    "factory": "pmslk_net",
+    "batch_size": 64,
+    "epochs": 500,
+    "drop_path_rate": null,
+    "clip_grad_norm": null,
+    "decay_policy": "all_parameters",
+    "training_precision": "float16",
+    "early_stopping": {
+      "enabled": true,
+      "monitor": "val_loss",
+      "mode": "min",
+      "patience": 10,
+      "min_delta": 0.0,
+      "window": 5
+    },
+    "checkpoint_selection": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "min_delta": 0.0
+    },
+    "lr": 0.0001,
+    "schedule": {
+      "warmup_epochs": 0,
+      "warmup_start_value": 0.0,
+      "kind": "constant"
+    },
+    "optimizer": "adamw",
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "sources": [],
+    "adaptations": "Retain original PMSLK new AdamW lr1e-4,WD0,batch64,constantLR,fixed masks; this recipe is identical across all initial-training candidates."
+  },
+  "pruning": {
+    "9": 0.5,
+    "15": 0.7
+  },
+  "priority_order": [
+    "pmslk__adamw_lr1e4",
+    "pmslk__sgd_lr1e1",
+    "pmslk__sgd_lr1e2"
+  ],
+  "execution_models": [
+    "pmslk__adamw_lr1e4",
+    "pmslk__sgd_lr1e1",
+    "pmslk__sgd_lr1e2"
+  ],
+  "total_pipelines": 15,
+  "new_training_stages": 30,
+  "historical_control": "provenance/original_control.json",
+  "selection_policy": {
+    "metric": "mean_min_raw_retrained_validation_CE_over_five_fixed_seeds",
+    "mode": "min",
+    "tie_order": [
+      "original_adamw_lr1e3_50_70",
+      "pmslk__adamw_lr1e4",
+      "pmslk__sgd_lr1e1",
+      "pmslk__sgd_lr1e2"
+    ],
+    "test_predictions_before_selection": false
+  },
+  "hardware_policy": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti 16GB",
+    "batch_size": 64,
+    "gradient_accumulation": false,
+    "require_disposable_full_batch_preflight": true,
+    "change_policy": "No silent runtime batch or precision changes; preserve unsuccessful attempts."
+  },
+  "architecture": {
+    "variant": "rgb_single_3x3_stride2_stage1_v1",
+    "parameters": 10845028,
+    "pruning_targets": "stage1-stage3 9x9 and15x15 weight tensors separately; stem,3x3,1x1 remain dense"
+  },
+  "scope_note": "Same number of extra candidate recipes as DenseNet; full PMSLK pipeline includes two training phases per seed. This is not an equal-compute claim."
+}

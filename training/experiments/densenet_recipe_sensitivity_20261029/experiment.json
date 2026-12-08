@@ -1,0 +1,185 @@
+{
+  "experiment_id": "brisc_densenet_recipe_sensitivity_20261029",
+  "purpose": "Evaluate sensitivity of the strongest manuscript baseline to literature-informed training settings; exploratory follow-up, not a claim of failed original training.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "model_specific",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "Three literature-informed sensitivity conditions; all15newfits fresh, original five-run control reused as historical evidence.",
+    "automatic_retry": false,
+    "nonfinite_policy": "abort nonfinite forward loss/logits/state and preserve attempt; FP16 gradient overflow follows original GradScaler skip-and-rescale behavior",
+    "test_policy": "Freeze recipe selection by mean five-seed minimum validation CE, including original control, before new test predictions.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training",
+    "warmup_policy": "No warmup, matching the original DenseNet paper and the manuscript DenseNet control.",
+    "input_policy": "RGB224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "adamw_lr1e4_b32": {
+      "factory": "densenet121",
+      "batch_size": 32,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.0001,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "optimizer": "adamw",
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://doi.org/10.3390/math14061082"
+      ],
+      "adaptations": "Borrow reported scratch AdamW LR1e-4, batch32, constantLR, FP16; retain our architecture/head, noaugmentation/inputprocessing, WD0, max500 and lossSMA5/patience10. Source WD not reported; WD0 is our retained setting, not an attributed value."
+    },
+    "sgd_lr1e1": {
+      "factory": "densenet121",
+      "batch_size": 64,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.1,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "optimizer": "sgd",
+      "weight_decay": 0.0001,
+      "momentum": 0.9,
+      "nesterov": true,
+      "sources": [
+        "https://openaccess.thecvf.com/content_cvpr_2017/html/Huang_Densely_Connected_Convolutional_CVPR_2017_paper.html",
+        "https://github.com/liuzhuang13/DenseNet/blob/master/train.lua"
+      ],
+      "adaptations": "Borrow SGD/Nesterov0.9/LR0.1/WD1e-4 from DenseNet paper and batch64 from its CIFAR family experiments; preserve BRISC common conditions. Replace fixed epoch decay with validation-loss Plateau factor0.1/patience3 for early stopping. This is an adapted recipe, not ImageNet reproduction."
+    },
+    "sgd_lr1e2": {
+      "factory": "densenet121",
+      "batch_size": 64,
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "lr": 0.01,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "optimizer": "sgd",
+      "weight_decay": 0.0001,
+      "momentum": 0.9,
+      "nesterov": true,
+      "sources": [
+        "https://openaccess.thecvf.com/content_cvpr_2017/html/Huang_Densely_Connected_Convolutional_CVPR_2017_paper.html",
+        "https://github.com/liuzhuang13/DenseNet/blob/master/train.lua"
+      ],
+      "adaptations": "Borrow SGD/Nesterov0.9/WD1e-4 from DenseNet paper and batch64 from its CIFAR family experiments; preserve BRISC common conditions. Replace fixed epoch decay with validation-loss Plateau factor0.1/patience3 for early stopping. InitialLR0.01 is a locally declared sensitivity alternative to paper LR0.1, not a paper-recommended MRI value."
+    }
+  },
+  "priority_order": [
+    "adamw_lr1e4_b32",
+    "sgd_lr1e1",
+    "sgd_lr1e2"
+  ],
+  "execution_models": [
+    "adamw_lr1e4_b32",
+    "sgd_lr1e1",
+    "sgd_lr1e2"
+  ],
+  "total_fits": 15,
+  "planned_new_fits": 15,
+  "planned_reused_fits": 5,
+  "historical_control": "provenance/original_control.json",
+  "selection_policy": {
+    "metric": "mean_min_raw_validation_loss_over_five_fixed_seeds",
+    "mode": "min",
+    "tie_order": [
+      "original_adamw_lr1e3",
+      "adamw_lr1e4_b32",
+      "sgd_lr1e1",
+      "sgd_lr1e2"
+    ],
+    "test_access": "Only after all15fits and immutable selection; report all conditions, no seed exclusion."
+  }
+}

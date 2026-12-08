@@ -1,0 +1,6 @@
+{
+  "runtime_module": "timm.optim.RMSpropTF",
+  "sha256": "e4416cac0e94c924660ad34261f975e6cfbeabe239b8c47a3d9db677cc686c64",
+  "reference_copy": "snapshot/optimizer_reference/rmsprop_tf.py",
+  "policy": "Use installed pinned timm implementation; copied source is a verification reference only."
+}

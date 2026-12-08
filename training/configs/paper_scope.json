@@ -1,0 +1,250 @@
+{
+  "schema_version": 2,
+  "package_date": "2026-11-01",
+  "content": "Experimental source code and recorded results accompanying the current CMIG manuscript.",
+  "canonical_architecture": {
+    "model": "MSLKNet",
+    "variant": "rgb_single_3x3_stride2_stage1_v1",
+    "stem": "single 3x3, stride 2, 96 channels, BatchNorm2d and GELU",
+    "stage_widths": [
+      96,
+      192,
+      384
+    ],
+    "spatial_branch_kernels": [
+      3,
+      9,
+      15
+    ],
+    "head": "global average pooling and Linear(384, 4)",
+    "total_parameters": 10845028,
+    "representative_pruning_percent": [
+      50,
+      70
+    ],
+    "representative_retained_parameter_positions": 4154212,
+    "public_name": "PMSLK-Net"
+  },
+  "brisc2025": {
+    "dataset_name": "brisc2025_test_dedup_v2",
+    "dataset_fingerprint": "97c210041db9e015d2e9c57a8bc1bdfe32971b498b74cd7ff0000ce793369dae",
+    "train_images": 3969,
+    "validation_images": 993,
+    "test_images": 894,
+    "fixed_split_seed": 42
+  },
+  "mri_and_natural_training_seeds": [
+    1,
+    10,
+    11,
+    100,
+    110
+  ],
+  "synthetic_training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "reported_pruning_pairs_percent": [
+    [
+      20,
+      40
+    ],
+    [
+      30,
+      50
+    ],
+    [
+      40,
+      60
+    ],
+    [
+      50,
+      70
+    ],
+    [
+      50,
+      80
+    ],
+    [
+      60,
+      80
+    ],
+    [
+      60,
+      90
+    ],
+    [
+      70,
+      90
+    ],
+    [
+      80,
+      90
+    ],
+    [
+      89,
+      96
+    ],
+    [
+      95,
+      98
+    ],
+    [
+      97,
+      99
+    ]
+  ],
+  "reported_reduced_fractions_percent": [
+    5,
+    10,
+    25,
+    50
+  ],
+  "full_data_baseline_models": [
+    "convnext_pico",
+    "deit_tiny_patch16_224",
+    "densenet121",
+    "efficientnetb0",
+    "inception_next_tiny",
+    "inception_resnet_v2",
+    "mobilenetv2",
+    "mobilevitv2_100",
+    "resnet18",
+    "slak_t",
+    "swin_tiny",
+    "tiny_vit_5m_224",
+    "unireplknet_p",
+    "xception"
+  ],
+  "architecture_variants": [
+    "MSLKNet_GMP",
+    "MSLKNet_flatten",
+    "MSLKNet_global_pruning_all_convs_no_stem",
+    "MSLKNet_global_pruning_spatial_3_9_15_no_stem",
+    "MSLKNet_maxpooling",
+    "MSLKNet_no_15x15_branch",
+    "MSLKNet_no_3x3_branch",
+    "MSLKNet_no_9x9_branch",
+    "MSLKNet_with_21x21_branch"
+  ],
+  "natural_image_tasks": [
+    "imagenette2_4class",
+    "imagewoof2_4class"
+  ],
+  "synthetic_reported_conditions": {
+    "shallow_gap_and_shallow_gmp": {
+      "difficulty": [
+        "clear",
+        "weak"
+      ],
+      "distance": [
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "compact_flatten_gap_gmp": {
+      "difficulty": [
+        "clear",
+        "weak"
+      ],
+      "distance": [
+        8
+      ]
+    },
+    "deep_plain_tiny_vgg_tiny_resnet": {
+      "difficulty": [
+        "weak"
+      ],
+      "distance": [
+        8
+      ]
+    },
+    "stem_kernel_sizes": [
+      3,
+      15
+    ]
+  },
+  "classification_seed_rows": 715,
+  "expected_group_counts": {
+    "main_sweep": 50,
+    "lower_pruning": 15,
+    "baseline": 70,
+    "structure": 125,
+    "reduced": 140,
+    "natural": 70,
+    "synthetic": 150,
+    "baseline_recipe": 65,
+    "independent_dataset": 30
+  },
+  "erf_result_directories": [
+    "results/erf/early_stride2_20260921",
+    "results/erf/matched28_20260921"
+  ],
+  "distribution_contents_note": "Code, manifests, recorded results, histories and ERF arrays. Images, weights, masks and optimizer states are omitted. Figures belong to the manuscript distribution.",
+  "new_training_or_inference_during_packaging": false,
+  "current_source_layout": "Current manuscript experiment entry points; recorded result metadata retains its original identity.",
+  "summary_groups": 163,
+  "prediction_files": 230,
+  "main_table": "results/integration_20261101/supplementary_best_test_comparison.csv",
+  "supplementary_common_recipe_table": "results/integration_20261101/main_comparison.csv",
+  "recipe_comparison": "results/integration_20261101/all_recipe_comparison.csv",
+  "recipe_selection": "results/integration_20261101/supplementary_best_test_comparison.csv",
+  "independent_mri": {
+    "dataset": "PMRAM",
+    "training": "fresh within-dataset training, pruning and retraining",
+    "test_images": 235,
+    "doi": "10.17632/m7w55sw88b.1",
+    "raw_images": 1505,
+    "within_dataset_exact_duplicates_removed": 95,
+    "brisc_exact_matches_removed": 2,
+    "clean_images": 1408,
+    "training_images": 938,
+    "validation_images": 235,
+    "deduplication": "Decoded RGB dimensions and exact pixel equality before resizing",
+    "public_data_source_independence_claimed": false
+  },
+  "manuscript_sources": {
+    "main.tex": {
+      "origin": "submission/PMSLK-Net_Final_20261029/main.tex",
+      "sha256": "09ff75dea2f83dc891e4f1b6629d61694c880f3cea2e5d3af869e1888acb6a32"
+    },
+    "supplementary.tex": {
+      "origin": "submission/PMSLK-Net_Final_20261029/supplementary.tex",
+      "sha256": "d33e4c4c893773651373409ca11b6d79754954ef96f4d9560fedb33c383437ab"
+    }
+  },
+  "figure_contents": {
+    "Figure_1.pdf": "Supplied architecture diagram, unchanged",
+    "Figure_2.pdf": "ERF at 112x112 and matched 28x28 feature resolutions",
+    "Figure_3.pdf": "Controlled spatial-relation task",
+    "Figure_4.pdf": "Complete twelve-pair pruning sweep",
+    "Figure_5.pdf": "Natural-image accuracy and macro-F1",
+    "Figure_S1.pdf": "Before-pruning and 50/70 pooled confusion matrices",
+    "Figure_S2.pdf": "Synthetic model families at weak signal and distance 8",
+    "Figure_S3.pdf": "Matched 28x28 ERF comparison including Xception"
+  },
+  "additional_baseline_protocol": {
+    "checkpoint": "minimum raw validation cross-entropy within each run",
+    "recipe": "Main Table 2 reports each model's configuration with the highest five-seed mean test accuracy on BRISC2025. Macro-F1 uses the same five runs. PMSLK-Net-50/70 is evaluated after fixed-mask retraining.",
+    "selection_scope": "exploratory retrospective comparison on the existing fixed test partition",
+    "auxiliary_experiments": "The pruning sweep and architecture ablations retain their original recipe. The main ERF, reduced-data, PMRAM, Barcelona PBC, and natural-image comparisons use the BRISC2025 recipes of PMSLK-Net and its three highest-ranked baselines.",
+    "details": "Supplementary Section S14, Table S16 reports all evaluated configurations. Supplementary Section S15, Table S19 reports the common-recipe comparison."
+  },
+  "main_table_policy": "maximum_five_seed_mean_test_accuracy_among_evaluated_configurations",
+  "global_pruning": {
+    "source_experiment": "experiments/global_pruning_no_stem_20261031",
+    "results": "results/global_no_stem_20261101",
+    "exclude_stem": true,
+    "stem_trainable_during_retraining": true,
+    "removed_weights": 6690816,
+    "eligible_weights": {
+      "global_conv_all_no_stem": 10838016,
+      "global_spatial_3_9_15_no_stem": 10644480
+    }
+  },
+  "revision_inference_note": "Before packaging, immediate-pruned no-stem checkpoints received separate FP32 test inference; no training.",
+  "additional_recipe_conditions": 46
+}

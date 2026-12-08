@@ -8,7 +8,7 @@ PMSLK-Net combines early multi-scale convolutions with selective magnitude pruni
 
 | Task | Start here |
 | --- | --- |
-| Prepare images and train from scratch | [Download the training source](training.zip). Extract the archive here and open `training/README.md`. |
+| Prepare images and train from scratch | [Training guide](training/README.md) · [Experiment directories](training/experiments/) · [Download the complete training source](training.zip). |
 | Choose a fitted checkpoint | [Checkpoint and mask archives](../../releases/tag/repro-v1). The training download includes searchable indices for every seed and stage. |
 | Inspect the result without a GPU | Run `python scripts/verify_release.py` from the repository root. |
 | Find the source images, access terms and split membership | [Dataset guide](docs/data_dictionary.md) and [split tables](data/splits/). |

@@ -1,0 +1,430 @@
+{
+  "experiment_id": "brisc_eight_adapted_recipes_20261028",
+  "purpose": "Fixed source-informed scratch optimization under unchanged cleaned BRISC inputs; no test-based recipe or seed selection.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "model_specific",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "One fixed source-informed recipe per model; all40fits fresh. Local adaptations are explicit; no LR candidates or test-based selection.",
+    "automatic_retry": false,
+    "nonfinite_policy": "abort nonfinite forward loss/logits/state and preserve attempt; FP16 gradient overflow follows original GradScaler skip-and-rescale behavior",
+    "test_policy": "Test evaluation only after all40fits complete; validation-selected checkpoints; no test-based model, recipe or seed selection.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training",
+    "warmup_policy": "Five epochs linear0-to-peak warmup, included in the budget; original validation-loss moving-average stopping starts at epoch5.",
+    "input_policy": "RGB224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "swin_tiny": {
+      "factory": "swin_tiny_patch4_window7_224",
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.5,
+        "patience": 7,
+        "min_lr": 1e-07,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0
+      },
+      "epochs": 500,
+      "batch_size": 32,
+      "clip_grad_norm": null,
+      "drop_path_rate": null,
+      "stochastic_depth_policy": "Native timm Swin-Tiny drop-path setting; maximum0.1",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10916-026-02418-w",
+        "https://github.com/microsoft/Swin-Transformer/blob/main/optimizer.py"
+      ],
+      "adaptations": "Warmup5 added from original Swin practice; absent from the small-data source. Plateau monitors raw validation loss. Preserve original manuscript loss-SMA5/patience10, minimum raw validation-loss checkpoint, max500, FP16 AMP, and native DropPath. Family no-decay grouping retained.",
+      "training_precision": "float16",
+      "source_values": "MTA-Swin Table8 AdamW1e-4/WD1e-4/batch32; plateau factor0.5 patience7 min1e-7; early-stop20. Table5 includes scratch control."
+    },
+    "convnext_pico": {
+      "factory": "convnext_pico",
+      "optimizer": "adamw",
+      "lr": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 1e-06,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": 0.0,
+      "sources": [
+        "https://github.com/facebookresearch/ConvNeXt/blob/main/TRAINING.md",
+        "https://github.com/facebookresearch/ConvNeXt/blob/main/optim_factory.py"
+      ],
+      "adaptations": "Transfer family optimizer/schedule to timm Pico. Local linear batch scaling0.004*64/4096=6.25e-5; warmup5/cosine100. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint, FP16 AMP, DropPath0, and noEMA.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float16",
+      "source_values": "ConvNeXt family AdamW0.004/WD0.05/globalbatch4096; warmup20/cosine300/min1e-6.",
+      "stochastic_depth_policy": "Preserve original manuscript drop_path_rate0.0; do not introduce additional stochastic depth."
+    },
+    "unireplknet_p": {
+      "factory": "unireplknet_p",
+      "optimizer": "adamw",
+      "lr": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 1e-06,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": 0.0,
+      "sources": [
+        "https://github.com/AILab-CVC/UniRepLKNet/blob/main/Image/README.md",
+        "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Ding_UniRepLKNet_A_Universal_CVPR_2024_supplemental.pdf"
+      ],
+      "adaptations": "Batch64 with author-described linear scaling givesLR6.25e-5; cosine100 adapted. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint, FP16 AMP, DropPath0, and noEMA.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float16",
+      "source_values": "Official P: AdamW0.004/WD0.05/globalbatch4096; paper supplement Table14 warmup5, cosine300/min1e-6. README permits linearbatchLRscaling.",
+      "stochastic_depth_policy": "Preserve original manuscript drop_path_rate0.0; do not introduce additional stochastic depth."
+    },
+    "deit_tiny_patch16_224": {
+      "factory": "deit_tiny_patch16_224",
+      "optimizer": "adam",
+      "lr": 0.0001,
+      "weight_decay": 0.0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "all_parameters",
+      "schedule": {
+        "kind": "constant",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0
+      },
+      "epochs": 500,
+      "batch_size": 32,
+      "clip_grad_norm": null,
+      "drop_path_rate": null,
+      "stochastic_depth_policy": "Native timm DeiT-Tiny setting, no override",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "sources": [
+        "https://doi.org/10.3390/plants15060982",
+        "https://github.com/DamarisWaema/ConvDeiT-Tiny/blob/main/Code_for_training_and_evaluating_the_3_DeiT_benchmark_models.ipynb",
+        "https://github.com/facebookresearch/deit/blob/main/main.py"
+      ],
+      "adaptations": "Addwarmup5 from original DeiT principle; absent from small-data source. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint, FP16 AMP and BRISC preprocessing. Nondistilled; no teacher.",
+      "training_precision": "float16",
+      "source_values": "ConvDeiT-Tiny scratch DeiT control: Adam1e-4/WD0/batch32/constantLR; max200/ES20."
+    },
+    "tiny_vit_5m_224": {
+      "factory": "tiny_vit_5m_224",
+      "optimizer": "sgd",
+      "lr": 0.0001,
+      "weight_decay": 0.001,
+      "momentum": 0.9,
+      "nesterov": false,
+      "decay_policy": "all_parameters",
+      "schedule": {
+        "kind": "single_step",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "decay_after_epoch": 30,
+        "gamma": 0.9
+      },
+      "epochs": 500,
+      "batch_size": 100,
+      "clip_grad_norm": null,
+      "drop_path_rate": null,
+      "stochastic_depth_policy": "Native timm TinyViT-5M setting, no override",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "sources": [
+        "https://doi.org/10.1073/pnas.2536143123",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486537/",
+        "https://github.com/microsoft/Cream/tree/main/TinyViT"
+      ],
+      "adaptations": "Transfer11M to5M; addwarmup5. Follow one source LR reduction. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint and FP16 AMP.",
+      "training_precision": "float16",
+      "source_values": "PNAS ShapeNet scratch TinyViT11M: SGD1e-4/momentum0.9/WD0.001/batch100; single10%LR reduction after30epochs within50epochs."
+    },
+    "mobilevitv2_100": {
+      "factory": "mobilevitv2_100",
+      "optimizer": "adamw",
+      "lr": 0.00046875,
+      "weight_decay": 0.013,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 4.6875e-05,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": null,
+      "sources": [
+        "https://github.com/apple-aiml-research/ml-cvnets/blob/main/docs/source/en/models/classification/README-mobilevit-v2.md",
+        "https://github.com/apple-aiml-research/ml-cvnets/blob/main/config/classification/imagenet/mobilevit_v2.yaml"
+      ],
+      "adaptations": "Local linear batch scaling givesLR0.00046875/min0.000046875 atbatch64. Warmup5/cosine100 locally adapted. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint and FP16 AMP.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float16",
+      "source_values": "Official1.0override AdamW0.0075/WD0.013/globalbatch1024/min0.00075; warmup20000iterations/cosine300."
+    },
+    "inception_next_tiny": {
+      "factory": "inception_next_tiny",
+      "optimizer": "sgd",
+      "lr": 0.004,
+      "weight_decay": 0.0005,
+      "decay_policy": "all_parameters",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 4e-05,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": null,
+      "sources": [
+        "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/3589.pdf",
+        "https://github.com/Dichao-Liu/GeoCEAN"
+      ],
+      "adaptations": "Transfer toTiny; warmup5/cosine100. Local positivefloor4e-5 (1%peak) permits updates after100; sourcefloor0. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint and FP16 AMP.",
+      "batch_size": 16,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float16",
+      "momentum": 0.9,
+      "nesterov": false,
+      "source_values": "GeoCEAN ECCV2026 cytology scratch comparison: SGD0.004/momentum0.9/WD0.0005/batch16/cosine300; InceptionNeXtS/Bcontrols."
+    },
+    "slak_t": {
+      "factory": "slak_t",
+      "optimizer": "adamw",
+      "lr": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 1e-06,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": 0.0,
+      "sources": [
+        "https://github.com/VITA-Group/SLaK/tree/SLAKandLargeKernelKD",
+        "https://arxiv.org/abs/2207.03620"
+      ],
+      "adaptations": "Local LR6.25e-5/batch64/WU5/cosine100. Preserve project mask f400successfulupdates, maskrate0.5-to0.005 cosine100epochs, loss-SMA5/patience10, minimum raw validation-loss checkpoint, max500, FP16 AMP with original FP32 islands, DropPath0 and noEMA.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float16",
+      "sparsity": {
+        "enabled": true,
+        "initialization": "snip",
+        "sparsity": 0.4,
+        "update_frequency": 400,
+        "decay_epochs": 100,
+        "prune_rate": 0.5,
+        "min_prune_rate": 0.005,
+        "prune_mode": "magnitude",
+        "growth_mode": "random",
+        "only_L": false,
+        "ema": false
+      },
+      "source_values": "OfficialT runnable recipe AdamW0.004/WD0.05/globalbatch4096/warmup20/cosine300/DropPath0.1; width1.3Decom/kernels51,49,47,13,5; SNIPdensity0.6/magnitude/randomregrowth/f2000/rate0.5. Paperappendix separately reportsf100/rate0.3.",
+      "stochastic_depth_policy": "Preserve original manuscript drop_path_rate0.0; do not introduce additional stochastic depth."
+    }
+  },
+  "priority_order": [
+    "swin_tiny",
+    "convnext_pico",
+    "unireplknet_p",
+    "deit_tiny_patch16_224",
+    "tiny_vit_5m_224",
+    "mobilevitv2_100",
+    "inception_next_tiny",
+    "slak_t"
+  ],
+  "execution_models": [
+    "swin_tiny",
+    "convnext_pico",
+    "unireplknet_p",
+    "deit_tiny_patch16_224",
+    "tiny_vit_5m_224",
+    "mobilevitv2_100",
+    "inception_next_tiny",
+    "slak_t"
+  ],
+  "total_fits": 40,
+  "planned_new_fits": 40,
+  "planned_reused_fits": 0,
+  "common_adaptations": [
+    "Exact fixed BRISC split/seeds/RGB224[0,1]; no augmentation/channelnormalization/labelsmoothing/EMA/pretraining.",
+    "Allwarmup5; fivecosines horizon100thenhold. Preserve original max500, ES validation-loss SMA5 strictimprovement patience10 startingepoch5. Checkpoints minimum rawval_loss/earliestties.",
+    "All8 FP16 AMP with FP32 parameters and original GradScaler128; validation/test FP32. Original SLaK FP32 islands retained. Noaccumulation. Original DropPath retained.",
+    "All40newfits; historical results preserved; no metadata relabeling or outcome-based seed replacement.",
+    "Source-informed optimizer/LR/WD/batch/warmup/scheduler only; local adaptations declared, not full recipe replications."
+  ]
+}

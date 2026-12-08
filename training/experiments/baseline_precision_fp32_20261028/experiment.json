@@ -1,0 +1,140 @@
+{
+  "experiment_id": "brisc_precision_fp32_20261028",
+  "purpose": "Precision-only follow-up to the completed 20261028 FP16 runs; fresh paired five-seed FP32 fits for ConvNeXt-Pico and UniRepLKNet-P.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "model_specific",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "Precision-only follow-up; all10fits fresh; all other effective training settings equal the completed FP16 parent.",
+    "automatic_retry": false,
+    "nonfinite_policy": "abort nonfinite forward loss/logits/state and preserve attempt; FP16 gradient overflow follows original GradScaler skip-and-rescale behavior",
+    "test_policy": "Test evaluation only after all10fits complete; validation-selected checkpoints; no test-based seed replacement.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training",
+    "warmup_policy": "Five epochs linear0-to-peak warmup, included in the budget; original validation-loss moving-average stopping starts at epoch5.",
+    "input_policy": "RGB224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "convnext_pico": {
+      "factory": "convnext_pico",
+      "optimizer": "adamw",
+      "lr": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 1e-06,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": 0.0,
+      "sources": [
+        "https://github.com/facebookresearch/ConvNeXt/blob/main/TRAINING.md",
+        "https://github.com/facebookresearch/ConvNeXt/blob/main/optim_factory.py"
+      ],
+      "adaptations": "Transfer family optimizer/schedule to timm Pico. Local linear batch scaling0.004*64/4096=6.25e-5; warmup5/cosine100. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint, FP32 (AMP disabled for the precision-only follow-up), DropPath0, and noEMA.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float32",
+      "source_values": "ConvNeXt family AdamW0.004/WD0.05/globalbatch4096; warmup20/cosine300/min1e-6.",
+      "stochastic_depth_policy": "Preserve original manuscript drop_path_rate0.0; do not introduce additional stochastic depth."
+    },
+    "unireplknet_p": {
+      "factory": "unireplknet_p",
+      "optimizer": "adamw",
+      "lr": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "decay_policy": "exclude_1d_bias_and_model_exclusions",
+      "schedule": {
+        "kind": "cosine_steps",
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "min_lr": 1e-06,
+        "horizon_epochs": 100,
+        "after_horizon": "hold_min_lr"
+      },
+      "epochs": 500,
+      "clip_grad_norm": null,
+      "drop_path_rate": 0.0,
+      "sources": [
+        "https://github.com/AILab-CVC/UniRepLKNet/blob/main/Image/README.md",
+        "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Ding_UniRepLKNet_A_Universal_CVPR_2024_supplemental.pdf"
+      ],
+      "adaptations": "Batch64 with author-described linear scaling givesLR6.25e-5; cosine100 adapted. Preserve original max500, loss-SMA5/patience10, minimum raw validation-loss checkpoint, FP32 (AMP disabled for the precision-only follow-up), DropPath0, and noEMA.",
+      "batch_size": 64,
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "training_precision": "float32",
+      "source_values": "Official P: AdamW0.004/WD0.05/globalbatch4096; paper supplement Table14 warmup5, cosine300/min1e-6. README permits linearbatchLRscaling.",
+      "stochastic_depth_policy": "Preserve original manuscript drop_path_rate0.0; do not introduce additional stochastic depth."
+    }
+  },
+  "priority_order": [
+    "convnext_pico",
+    "unireplknet_p"
+  ],
+  "execution_models": [
+    "convnext_pico",
+    "unireplknet_p"
+  ],
+  "total_fits": 10,
+  "planned_new_fits": 10,
+  "planned_reused_fits": 0,
+  "common_adaptations": [
+    "Only training_precision changes from float16 to float32 for the two target models. Autocast and GradScaler are disabled; master parameters/optimizer/validation/test remain FP32.",
+    "Preserve optimizer, LR, weight decay, batch64, DropPath0, warmup5, cosine100, max500, validation-loss SMA5/patience10, minimum raw validation-loss checkpoint, five actual seeds and exact data manifests.",
+    "Preserve cuDNN/TF32 backend defaults and all input-loader, preprocessing, RNG and batch-index LR scheduling code. No performance optimization changes.",
+    "Fresh10fits; retain all prior FP16 results. No checkpoint imports, automatic retry or seed exclusion. Evaluate only after all10fits complete."
+  ]
+}

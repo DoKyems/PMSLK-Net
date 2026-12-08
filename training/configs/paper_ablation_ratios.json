@@ -1,0 +1,75 @@
+{
+  "no3": [
+    {
+      "ratios": {
+        "9": 0.5,
+        "15": 0.7
+      }
+    }
+  ],
+  "no9": [
+    {
+      "ratios": {
+        "15": 0.7
+      }
+    }
+  ],
+  "no15": [
+    {
+      "ratios": {
+        "9": 0.5
+      }
+    }
+  ],
+  "with21": [
+    {
+      "ratios": {
+        "9": 0.5,
+        "15": 0.7,
+        "21": 0.9
+      }
+    }
+  ],
+  "maxpooling": [
+    {
+      "ratios": {
+        "9": 0.5,
+        "15": 0.7
+      }
+    }
+  ],
+  "gmp": [
+    {
+      "ratios": {
+        "9": 0.5,
+        "15": 0.7
+      }
+    }
+  ],
+  "flatten": [
+    {
+      "ratios": {
+        "9": 0.5,
+        "15": 0.7
+      }
+    }
+  ],
+  "global_conv_all_no_stem": [
+    {
+      "ratios": {
+        "global": 0.6173469387755102
+      },
+      "global_scope": "conv_all",
+      "global_prune_count": 6690816
+    }
+  ],
+  "global_spatial_3_9_15_no_stem": [
+    {
+      "ratios": {
+        "global": 0.6285714285714286
+      },
+      "global_scope": "spatial_3_9_15",
+      "global_prune_count": 6690816
+    }
+  ]
+}

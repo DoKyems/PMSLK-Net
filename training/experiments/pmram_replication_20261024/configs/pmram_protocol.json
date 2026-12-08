@@ -1,0 +1,66 @@
+{
+  "experiment_id": "pmram_replication_20261025",
+  "dataset_doi": "10.17632/m7w55sw88b.1",
+  "dataset_name": "pmram_v1_raw_exact_dedup",
+  "source_archive": "data/downloads/PMRAM_m7w55sw88b_v1_Raw.zip",
+  "archive_sha256": "3ccb020bb1f79052c261950d3628b6d3228bf76df2f394038c2d8753ef4583c9",
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "no_tumor",
+    "pituitary"
+  ],
+  "test_fraction": 0.16666666666666666,
+  "development_validation_fraction": 0.2,
+  "split_seed": 42,
+  "seeds": [
+    1,
+    10,
+    11,
+    100,
+    110
+  ],
+  "models": [
+    "MSLKNet",
+    "densenet121",
+    "xception",
+    "inception_resnet_v2"
+  ],
+  "display_model_names": {
+    "MSLKNet": "PMSLK-Net",
+    "densenet121": "DenseNet-121",
+    "xception": "Xception",
+    "inception_resnet_v2": "Inception-ResNet-v2"
+  },
+  "pruning_ratios": [
+    0.5,
+    0.7
+  ],
+  "training": {
+    "num_classes": 4,
+    "image_size": [
+      224,
+      224
+    ],
+    "batch_size": 64,
+    "epochs": 500,
+    "learning_rate": 0.001,
+    "weight_decay": 0,
+    "use_amp": true,
+    "amp_init_scale": 128.0
+  },
+  "retraining_learning_rate": 0.0001,
+  "checkpoint_selection": "lowest raw validation loss",
+  "early_stopping": {
+    "moving_average_epochs": 5,
+    "patience": 10
+  },
+  "pretrained_weights": false,
+  "augmentation": false,
+  "channel_normalization": false,
+  "patient_grouping_available": false,
+  "training_phases": 25,
+  "pruning_operations": 5,
+  "evaluation_after_all_training": true,
+  "scope": "New dataset-specific scratch training; identical copied BRISC learning and pruning loops. No original project writes and no BRISC checkpoints reused. Split is fixed at image level after exact-pixel filtering; it does not establish patient-level independence."
+}

@@ -1,0 +1,795 @@
+{
+  "experiment_id": "brisc_baseline_cnn_hardware_20261030",
+  "purpose": "Hardware-adapted continuation with IR medical physical batch64; reuse five completed Xception medical fits unchanged, run70 fresh fits, preserve original controls and all prior attempts.",
+  "common": {
+    "num_workers": 0,
+    "drop_last": false,
+    "input_size": 224,
+    "pretrained": false,
+    "precision": "model_specific",
+    "validation_precision": "float32",
+    "seeds": [
+      1,
+      10,
+      11,
+      100,
+      110
+    ],
+    "criterion": "cross_entropy",
+    "label_smoothing": 0.0,
+    "recipe_policy": "Three sensitivity conditions per model and five seeds:70 newfits plus5 previously completed unchanged Xception medical fits;25 historical common-recipe controls. No prior checkpoint or metadata is relabeled.",
+    "automatic_retry": false,
+    "nonfinite_policy": "Abort nonfinite forward loss, logits or model state and preserve the attempt. FP16 gradient overflow follows the original GradScaler skip-and-rescale behavior.",
+    "test_policy": "Freeze each model selection by mean five-seed minimum raw validation CE after75 completed sensitivity results(70new+5reused), including original control, before new test predictions.",
+    "amp_init_scale": 128.0,
+    "ema": false,
+    "disabled_grad_scaler_history_value": 1.0,
+    "checkpoint_tie_policy": "Earliest minimum raw validation loss, matching the original manuscript training.",
+    "warmup_policy": "Five epochs of linear warmup in the two EfficientNet-B0 family conditions, following the official implementation; zero warmup in the other thirteen conditions.",
+    "input_policy": "RGB 224x224 bilinear [0,1]; no augmentation or channel normalization"
+  },
+  "models": {
+    "xception__adam_lr1e3_b32_medical": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "xception",
+      "batch_size": 32,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10862681/"
+      ],
+      "adaptations": "Keep the existing BRISC classifier and preprocessing instead of the source head and input processing. WD 0 and epsilon 1e-8 are retained local settings; the source does not establish WD 0 as an optimal value. Constant LR is the specified local schedule; the source reports a fixed initial scratch LR and 30 epochs. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "inception_resnet_v2__adam_lr1e4_b64_medical": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "inception_resnet_v2",
+      "batch_size": 64,
+      "optimizer": "adam",
+      "lr": 0.0001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979677/"
+      ],
+      "adaptations": "The source uses retinal images, binary cross-entropy and rotation/flip augmentation; retain four-class CE and no augmentation for BRISC. WD 0, Adam betas 0.9/0.999, epsilon 1e-8 and constant LR are explicit local choices where the source supplies no complete optimizer/scheduler specification. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study. Hardware adaptation20261030: batch64 replaces the source batch4 to reduce per-epoch iteration overhead on the single local GPU. Learning rate remains1e-4. Batch64 is a local computational choice, not a source-reported value. The interrupted batch4 attempt is preserved separately and excluded from this fixed replacement condition."
+    },
+    "resnet18__adam_lr1e3_b128_medical": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "resnet18",
+      "batch_size": 128,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852451/",
+        "https://raw.githubusercontent.com/MedMNIST/experiments/main/MedMNIST2D/train_and_eval_pytorch.py"
+      ],
+      "adaptations": "Replace the source 100-epoch schedule with drops at epochs 50/75 by validation-loss Plateau to work with the retained early stopping. Retain [0,1] input instead of the source mean/std normalization and select minimum validation CE instead of the source validation AUC. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "mobilenetv2__adam_lr1e4_b32_medical": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "mobilenetv2",
+      "batch_size": 32,
+      "optimizer": "adam",
+      "lr": 0.0001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://www.nature.com/articles/s41598-026-35831-9"
+      ],
+      "adaptations": "The source is a smaller blood-smear dataset, not a size-matched MRI study. Retain four-class CE and the BRISC architecture/input conditions. WD 0 and Adam betas/epsilon are retained local settings; the paper does not report weight decay. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "efficientnetb0__adam_lr1e4_b32_medical": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "efficientnetb0",
+      "batch_size": 32,
+      "optimizer": "adam",
+      "lr": 0.0001,
+      "weight_decay": 0,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "constant"
+      },
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "sources": [
+        "https://www.nature.com/articles/s41598-026-35831-9"
+      ],
+      "adaptations": "The source is a smaller blood-smear dataset, not a size-matched MRI study. Retain four-class CE and the BRISC architecture/input conditions. WD 0 and Adam betas/epsilon are retained local settings; the paper does not report weight decay. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "xception__sgd_lr0p045_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "xception",
+      "batch_size": 64,
+      "optimizer": "sgd",
+      "lr": 0.045,
+      "weight_decay": 1e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "momentum": 0.9,
+      "nesterov": false,
+      "dampening": 0.0,
+      "sources": [
+        "https://arxiv.org/pdf/1610.02357"
+      ],
+      "adaptations": "Batch 64 is a local single-GPU condition. Replace the source exponential decay by validation-loss Plateau. Use ordinary momentum SGD with Nesterov disabled and dampening 0; the paper does not specify Nesterov. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "xception__sgd_lr0p0045_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "xception",
+      "batch_size": 64,
+      "optimizer": "sgd",
+      "lr": 0.0045,
+      "weight_decay": 1e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "momentum": 0.9,
+      "nesterov": false,
+      "dampening": 0.0,
+      "sources": [
+        "https://arxiv.org/pdf/1610.02357"
+      ],
+      "adaptations": "Batch 64 is a local single-GPU condition. Replace the source exponential decay by validation-loss Plateau. Use ordinary momentum SGD with Nesterov disabled and dampening 0; the paper does not specify Nesterov. Initial LR 0.0045 is a prespecified local tenfold reduction from 0.045, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "inception_resnet_v2__rmsprop_tf_lr0p045_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "inception_resnet_v2",
+      "batch_size": 64,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.045,
+      "weight_decay": 4e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 1.0,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://arxiv.org/pdf/1602.07261",
+        "https://raw.githubusercontent.com/tensorflow/models/master/research/slim/train_image_classifier.py"
+      ],
+      "adaptations": "Batch 64 is a local single-GPU condition. Replace the source exponential decay by validation-loss Plateau. Use the TensorFlow-style RMSProp implementation, with epsilon inside the square root and learning rate inside momentum; this is not torch.optim.RMSprop. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "inception_resnet_v2",
+      "batch_size": 64,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.0045,
+      "weight_decay": 4e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 1.0,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://arxiv.org/pdf/1602.07261",
+        "https://raw.githubusercontent.com/tensorflow/models/master/research/slim/train_image_classifier.py"
+      ],
+      "adaptations": "Batch 64 is a local single-GPU condition. Replace the source exponential decay by validation-loss Plateau. Use the TensorFlow-style RMSProp implementation, with epsilon inside the square root and learning rate inside momentum; this is not torch.optim.RMSprop. Initial LR 0.0045 is a prespecified local tenfold reduction from 0.045, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "resnet18__sgd_lr0p1_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "resnet18",
+      "batch_size": 64,
+      "optimizer": "sgd",
+      "lr": 0.1,
+      "weight_decay": 0.0001,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "momentum": 0.9,
+      "nesterov": false,
+      "dampening": 0.0,
+      "sources": [
+        "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf"
+      ],
+      "adaptations": "Batch 64 replaces the source ImageNet batch 256 for the local single-GPU experiment. Define validation-loss Plateau with patience 3 as the local operational form of LR reduction; this timing is not specified by the original paper. Use ordinary momentum SGD with Nesterov disabled and dampening 0. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "resnet18__sgd_lr0p01_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "resnet18",
+      "batch_size": 64,
+      "optimizer": "sgd",
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "momentum": 0.9,
+      "nesterov": false,
+      "dampening": 0.0,
+      "sources": [
+        "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf"
+      ],
+      "adaptations": "Batch 64 replaces the source ImageNet batch 256 for the local single-GPU experiment. Define validation-loss Plateau with patience 3 as the local operational form of LR reduction; this timing is not specified by the original paper. Use ordinary momentum SGD with Nesterov disabled and dampening 0. Initial LR 0.01 is a prespecified local tenfold reduction from 0.1, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "mobilenetv2__rmsprop_tf_lr0p045_b96_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "mobilenetv2",
+      "batch_size": 96,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.045,
+      "weight_decay": 4e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 1.0,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://arxiv.org/pdf/1801.04381",
+        "https://raw.githubusercontent.com/tensorflow/models/master/research/slim/train_image_classifier.py"
+      ],
+      "adaptations": "Batch 96 retains the reported per-worker batch; one GPU replaces the source asynchronous multi-worker execution. Replace the source epochwise exponential decay by validation-loss Plateau. Use TensorFlow-style RMSProp semantics. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "mobilenetv2__rmsprop_tf_lr0p0045_b96_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "mobilenetv2",
+      "batch_size": 96,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.0045,
+      "weight_decay": 4e-05,
+      "schedule": {
+        "warmup_epochs": 0,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 1.0,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://arxiv.org/pdf/1801.04381",
+        "https://raw.githubusercontent.com/tensorflow/models/master/research/slim/train_image_classifier.py"
+      ],
+      "adaptations": "Batch 96 retains the reported per-worker batch; one GPU replaces the source asynchronous multi-worker execution. Replace the source epochwise exponential decay by validation-loss Plateau. Use TensorFlow-style RMSProp semantics. Initial LR 0.0045 is a prespecified local tenfold reduction from 0.045, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "efficientnetb0__rmsprop_tf_lr0p004_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "efficientnetb0",
+      "batch_size": 64,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.004,
+      "weight_decay": 1e-05,
+      "schedule": {
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 0.001,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://proceedings.mlr.press/v97/tan19a/tan19a.pdf",
+        "https://raw.githubusercontent.com/tensorflow/tpu/master/models/official/efficientnet/main.py",
+        "https://raw.githubusercontent.com/tensorflow/tpu/master/models/official/efficientnet/utils.py"
+      ],
+      "adaptations": "Choose batch 64 locally. Official code scales base LR 0.016 at batch 256 by batch/256, yielding 0.004 at batch 64; this is code-derived, not the paper reported LR 0.256. Replace the official exponential schedule by validation-loss Plateau after the retained five-epoch linear warmup. Use TensorFlow-style RMSProp semantics. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    },
+    "efficientnetb0__rmsprop_tf_lr0p0004_b64_family": {
+      "epochs": 500,
+      "drop_path_rate": null,
+      "clip_grad_norm": null,
+      "decay_policy": "all_parameters",
+      "training_precision": "float16",
+      "early_stopping": {
+        "enabled": true,
+        "monitor": "val_loss",
+        "mode": "min",
+        "patience": 10,
+        "min_delta": 0.0,
+        "window": 5
+      },
+      "checkpoint_selection": {
+        "monitor": "val_loss",
+        "mode": "min",
+        "min_delta": 0.0
+      },
+      "factory": "efficientnetb0",
+      "batch_size": 64,
+      "optimizer": "rmsprop_tf",
+      "lr": 0.0004,
+      "weight_decay": 1e-05,
+      "schedule": {
+        "warmup_epochs": 5,
+        "warmup_start_value": 0.0,
+        "kind": "plateau",
+        "monitor": "val_loss",
+        "mode": "min",
+        "factor": 0.1,
+        "patience": 3,
+        "threshold": 0.0,
+        "threshold_mode": "abs",
+        "min_lr": 1e-06
+      },
+      "alpha": 0.9,
+      "momentum": 0.9,
+      "eps": 0.001,
+      "centered": false,
+      "decoupled_decay": false,
+      "corrected_weight_decay": false,
+      "lr_in_momentum": true,
+      "caution": false,
+      "sources": [
+        "https://proceedings.mlr.press/v97/tan19a/tan19a.pdf",
+        "https://raw.githubusercontent.com/tensorflow/tpu/master/models/official/efficientnet/main.py",
+        "https://raw.githubusercontent.com/tensorflow/tpu/master/models/official/efficientnet/utils.py"
+      ],
+      "adaptations": "Choose batch 64 locally. Official code scales base LR 0.016 at batch 256 by batch/256, yielding 0.004 at batch 64; this is code-derived, not the paper reported LR 0.256. Replace the official exponential schedule by validation-loss Plateau after the retained five-epoch linear warmup. Use TensorFlow-style RMSProp semantics. Initial LR 0.0004 is a prespecified local tenfold reduction from the code-scaled 0.004, not a source-recommended MRI value. All common BRISC conditions remain fixed. The weight-decay parameter-group policy applies to all parameters and is retained locally; borrowed coefficients do not imply identical paper regularization groups. This is an adapted sensitivity condition, not a reproduction of the source study."
+    }
+  },
+  "priority_order": [
+    "xception__adam_lr1e3_b32_medical",
+    "inception_resnet_v2__adam_lr1e4_b64_medical",
+    "resnet18__adam_lr1e3_b128_medical",
+    "mobilenetv2__adam_lr1e4_b32_medical",
+    "efficientnetb0__adam_lr1e4_b32_medical",
+    "xception__sgd_lr0p045_b64_family",
+    "xception__sgd_lr0p0045_b64_family",
+    "inception_resnet_v2__rmsprop_tf_lr0p045_b64_family",
+    "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family",
+    "resnet18__sgd_lr0p1_b64_family",
+    "resnet18__sgd_lr0p01_b64_family",
+    "mobilenetv2__rmsprop_tf_lr0p045_b96_family",
+    "mobilenetv2__rmsprop_tf_lr0p0045_b96_family",
+    "efficientnetb0__rmsprop_tf_lr0p004_b64_family",
+    "efficientnetb0__rmsprop_tf_lr0p0004_b64_family"
+  ],
+  "execution_models": [
+    "xception__adam_lr1e3_b32_medical",
+    "inception_resnet_v2__adam_lr1e4_b64_medical",
+    "resnet18__adam_lr1e3_b128_medical",
+    "mobilenetv2__adam_lr1e4_b32_medical",
+    "efficientnetb0__adam_lr1e4_b32_medical",
+    "xception__sgd_lr0p045_b64_family",
+    "xception__sgd_lr0p0045_b64_family",
+    "inception_resnet_v2__rmsprop_tf_lr0p045_b64_family",
+    "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family",
+    "resnet18__sgd_lr0p1_b64_family",
+    "resnet18__sgd_lr0p01_b64_family",
+    "mobilenetv2__rmsprop_tf_lr0p045_b96_family",
+    "mobilenetv2__rmsprop_tf_lr0p0045_b96_family",
+    "efficientnetb0__rmsprop_tf_lr0p004_b64_family",
+    "efficientnetb0__rmsprop_tf_lr0p0004_b64_family"
+  ],
+  "total_fits": 75,
+  "planned_new_fits": 70,
+  "planned_reused_fits": 30,
+  "historical_controls": "provenance/original_controls.json",
+  "selection_policy": {
+    "metric": "mean_min_raw_validation_loss_over_five_fixed_seeds",
+    "mode": "min",
+    "unit": "A separate recipe selection for each model, including its five-seed original control.",
+    "tie_order_by_factory": {
+      "xception": [
+        "original_adamw_lr1e3",
+        "xception__adam_lr1e3_b32_medical",
+        "xception__sgd_lr0p045_b64_family",
+        "xception__sgd_lr0p0045_b64_family"
+      ],
+      "inception_resnet_v2": [
+        "original_adamw_lr1e3",
+        "inception_resnet_v2__adam_lr1e4_b64_medical",
+        "inception_resnet_v2__rmsprop_tf_lr0p045_b64_family",
+        "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family"
+      ],
+      "resnet18": [
+        "original_adamw_lr1e3",
+        "resnet18__adam_lr1e3_b128_medical",
+        "resnet18__sgd_lr0p1_b64_family",
+        "resnet18__sgd_lr0p01_b64_family"
+      ],
+      "efficientnetb0": [
+        "original_adamw_lr1e3",
+        "efficientnetb0__adam_lr1e4_b32_medical",
+        "efficientnetb0__rmsprop_tf_lr0p004_b64_family",
+        "efficientnetb0__rmsprop_tf_lr0p0004_b64_family"
+      ],
+      "mobilenetv2": [
+        "original_adamw_lr1e3",
+        "mobilenetv2__adam_lr1e4_b32_medical",
+        "mobilenetv2__rmsprop_tf_lr0p045_b96_family",
+        "mobilenetv2__rmsprop_tf_lr0p0045_b96_family"
+      ]
+    },
+    "test_access": "Only after75 validated sensitivity results(70new+5reused) and immutable model-wise validation selection; no seed exclusion."
+  },
+  "reused_completed_fits": 5,
+  "historical_control_fits": 25,
+  "reused_recipe_ids": [
+    "xception__adam_lr1e3_b32_medical"
+  ]
+}

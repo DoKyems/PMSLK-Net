@@ -1,0 +1,11 @@
+{
+  "data/contract.json": "95d0c5b51d5cf61d6981280eae591146e3fb79c5467de2b1a691e81934fbc87d",
+  "data/development.csv": "b4611446c2ae8ce5c140f95145485b4af0e9ed30c145e658e296bc55c782cfc7",
+  "data/test.csv": "1c7762c28320261c6d6ccbf597a22db266b8719567ace3480c5b04ce2a26c57e",
+  "experiment.json": "89638f7a14c788ae50a891a2b676d3ec1ffbc4b7d9ed455d3181c4a353a98331",
+  "provenance/optimizer_implementation.json": "97fecf06640a57a3da494ca9bfe9f7031109724fe12c0e783b8703c02ed7dcaa",
+  "provenance/runtime.json": "3624bd57360bc1623a28f64ee76c46eb243898f9d74411e14829931c7d5bb1a3",
+  "run.py": "6cdf6472b078e7eea6fd39f005dbdbb0e98124ad385fb4fa6e060d7ca6fd93d1",
+  "snapshot/optimizer_reference/rmsprop_tf.py": "e4416cac0e94c924660ad34261f975e6cfbeabe239b8c47a3d9db677cc686c64",
+  "snapshot/utils/amp.py": "5567f458c0819fc372a40d5827dddf77bfb4b19d24306934eecc8e7bc28510c3"
+}

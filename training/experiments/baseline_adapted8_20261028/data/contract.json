@@ -1,0 +1,30 @@
+{
+  "dataset_name": "brisc2025_test_dedup_v2",
+  "dataset_fingerprint": "97c210041db9e015d2e9c57a8bc1bdfe32971b498b74cd7ff0000ce793369dae",
+  "dataset_root": "data/brisc2025/cleaned_test_dedup_v2/classification_task",
+  "class_to_idx": {
+    "glioma": 0,
+    "meningioma": 1,
+    "no_tumor": 2,
+    "pituitary": 3
+  },
+  "counts": {
+    "train": 3969,
+    "validation": 993,
+    "test": 894
+  },
+  "seeds": [
+    1,
+    10,
+    11,
+    100,
+    110
+  ],
+  "split_seed": 42,
+  "membership_matches_historical_audit": true,
+  "subset_order": "original sklearn train_test_split output order, not sorted membership",
+  "preprocessing": "ImageFolder RGB; PIL bilinear Resize(224,224), antialias=True; ToTensor [0,1]",
+  "augmentation": false,
+  "channel_normalization": null,
+  "image_access": "read-only; test pixels loaded only by preflight hash verification or explicit evaluate"
+}

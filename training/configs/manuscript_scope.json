@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "current_manuscript_sources": [
+    "submission/PMSLK-Net_Final_20261029"
+  ],
+  "current_code_results_package": "submission/PMSLK-Net_Code_Results_20261101.zip",
+  "main_architecture": "rgb_single_3x3_stride2_stage1_v1",
+  "main_pruning_protocol": "configs/submission_protocol.json",
+  "experiment_scope": "configs/paper_scope.json",
+  "representative_ratio_percent": [
+    50,
+    70
+  ],
+  "reported_pruning_pairs_percent": [
+    [
+      20,
+      40
+    ],
+    [
+      30,
+      50
+    ],
+    [
+      40,
+      60
+    ],
+    [
+      50,
+      70
+    ],
+    [
+      50,
+      80
+    ],
+    [
+      60,
+      80
+    ],
+    [
+      60,
+      90
+    ],
+    [
+      70,
+      90
+    ],
+    [
+      80,
+      90
+    ],
+    [
+      89,
+      96
+    ],
+    [
+      95,
+      98
+    ],
+    [
+      97,
+      99
+    ]
+  ],
+  "reported_reduced_fractions_percent": [
+    5,
+    10,
+    25,
+    50
+  ],
+  "structural_ratio_plan": "configs/paper_ablation_ratios.json",
+  "new_training_in_this_revision": false,
+  "current_korean_translation_sources": [
+    "submission/PMSLK-Net_Final_20261029"
+  ],
+  "current_latex_distribution": "submission/PMSLK-Net_Discussion_20261101/PMSLK-Net_English_LaTeX.zip",
+  "current_pdf_release": "submission/PMSLK-Net_Discussion_20261101",
+  "current_result_index": "results/integration_20261101",
+  "current_global_pruning_experiment": "experiments/global_pruning_no_stem_20261031",
+  "english_discussion_revision": "20261101_agreed_seven_paragraphs_without_GAP"
+}
