@@ -1,6 +1,39 @@
 # PMSLK-Net
 
-Research data and reference code for a shallow multi-scale CNN with selective magnitude pruning. The repository supports verification of the reported results, inspection of the model, and FP32 evaluation of a supplied canonical four-class checkpoint.
+PMSLK-Net combines early multi-scale convolutions with selective magnitude pruning and fixed-mask retraining. This repository accompanies the BRISC2025 experiments and evaluations on PMRAM, Barcelona PBC, Imagenette-4, and Imagewoof-4.
+
+![Network diagram showing the input, single stem, three stages with parallel 3 by 3, 9 by 9 and 15 by 15 kernels, and the classifier](docs/architecture.png)
+
+## Reproduce an experiment
+
+| Task | Start here |
+| --- | --- |
+| Prepare images and train from scratch | [Download the training source](training.zip). Extract the archive here and open `training/README.md`. |
+| Choose a fitted checkpoint | [Checkpoint and mask archives](../../releases/tag/repro-v1). The training download includes searchable indices for every seed and stage. |
+| Inspect the result without a GPU | Run `python scripts/verify_release.py` from the repository root. |
+| Find the source images, access terms and split membership | [Dataset guide](docs/data_dictionary.md) and [split tables](data/splits/). |
+
+## BRISC2025 classification
+
+Five independent training seeds were evaluated on the same 894 test images. The table shows means and sample SDs. For each architecture, the main comparison uses the evaluated recipe with the highest five-seed mean test accuracy. The [common-recipe table](results/brisc2025/brisc_supp_common.csv) reports the controlled comparison.
+
+| Model | Model-specific recipe | Accuracy (%) | Macro-F1 (%) |
+| --- | --- | ---: | ---: |
+| PMSLK-Net 50/70 | original_adamw_lr1e3_50_70 | 97.90 ± 0.22 | 97.94 ± 0.25 |
+| Inception-ResNet-v2 | inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family | 97.16 ± 0.54 | 97.14 ± 0.55 |
+| DenseNet-121 | adamw_lr1e4_b32 | 97.11 ± 0.44 | 97.14 ± 0.42 |
+| Xception | xception__adam_lr1e3_b32_medical | 96.91 ± 0.94 | 96.97 ± 0.93 |
+| ResNet-18 | resnet18__adam_lr1e3_b128_medical | 96.24 ± 0.58 | 96.20 ± 0.59 |
+| MobileNetV2 | mobilenetv2__rmsprop_tf_lr0p045_b96_family | 96.00 ± 0.50 | 95.98 ± 0.45 |
+| EfficientNet-B0 | efficientnetb0__rmsprop_tf_lr0p0004_b64_family | 95.30 ± 1.29 | 95.25 ± 1.33 |
+| Swin-Tiny | swin_tiny | 90.94 ± 0.57 | 90.83 ± 0.56 |
+| MobileViTv2-1.0 | original_adamw_lr1e3 | 90.78 ± 1.43 | 90.97 ± 1.38 |
+| TinyViT-5M | original_adamw_lr1e3 | 90.34 ± 1.15 | 90.39 ± 1.24 |
+| InceptionNeXt-Tiny | original_adamw_lr1e3 | 88.99 ± 2.61 | 88.79 ± 2.75 |
+| DeiT-Tiny | deit_tiny_patch16_224 | 88.03 ± 1.30 | 88.11 ± 1.30 |
+| SLaK-T | original_adamw_lr1e3 | 86.62 ± 4.54 | 86.92 ± 4.06 |
+| ConvNeXt-Pico | convnext_pico | 85.50 ± 0.58 | 85.33 ± 0.69 |
+| UniRepLKNet-P | unireplknet_p | 85.21 ± 0.81 | 85.25 ± 0.76 |
 
 ## Find a result
 
@@ -36,5 +69,3 @@ python scripts/evaluate_brisc.py --images /path/to/prepared/images --checkpoint 
 ```
 
 The evaluator matches prepared files to released SHA-256 digests, converts images to RGB, resizes to 224×224 and reports accuracy, macro-F1 and the four-class confusion matrix. Use `--device cuda` for GPU evaluation. For the synthetic task, import `HeterogeneousLesionPairDataset` from `data.synthetic.synthetic_data`. Aggregate ERF maps can be loaded using `numpy.load(path, allow_pickle=False)`.
-
-The release contains derived measurements, prepared-file split identities, recorded settings, and reference implementation modules. Original image access is governed by the [individual providers](docs/data_dictionary.md#obtain-the-source-images). Trained weights, the original image-preparation pipeline, baseline training drivers and per-image predictions are outside this release. File-level split checks do not establish patient-level independence.
