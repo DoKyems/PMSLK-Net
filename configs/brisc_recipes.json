@@ -1,0 +1,1558 @@
+{
+  "brisc_candidates": [
+    {
+      "model": "PMSLK-Net 50/70",
+      "condition": "proposed_50_70",
+      "configuration_id": "original_adamw_lr1e3_50_70",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "schedule": {
+          "kind": "constant"
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "PMSLK-Net 50/70",
+      "condition": "pmslk_recipe_sensitivity_20261030",
+      "configuration_id": "pmslk__adamw_lr1e4",
+      "training": {
+        "batch_size": 64,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.0001,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "optimizer": "adamw",
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "PMSLK-Net 50/70",
+      "condition": "pmslk_recipe_sensitivity_20261030",
+      "configuration_id": "pmslk__sgd_lr1e2",
+      "training": {
+        "batch_size": 64,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.01,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "optimizer": "sgd",
+        "weight_decay": 0.0001,
+        "momentum": 0.9,
+        "nesterov": true
+      }
+    },
+    {
+      "model": "PMSLK-Net 50/70",
+      "condition": "pmslk_recipe_sensitivity_20261030",
+      "configuration_id": "pmslk__sgd_lr1e1",
+      "training": {
+        "batch_size": 64,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.1,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "optimizer": "sgd",
+        "weight_decay": 0.0001,
+        "momentum": 0.9,
+        "nesterov": true
+      }
+    },
+    {
+      "model": "densenet121",
+      "condition": "densenet_recipe_sensitivity_20261029",
+      "configuration_id": "adamw_lr1e4_b32",
+      "training": {
+        "batch_size": 32,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.0001,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "optimizer": "adamw",
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "densenet121",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "densenet121",
+      "condition": "densenet_recipe_sensitivity_20261029",
+      "configuration_id": "sgd_lr1e2",
+      "training": {
+        "batch_size": 64,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.01,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "optimizer": "sgd",
+        "weight_decay": 0.0001,
+        "momentum": 0.9,
+        "nesterov": true
+      }
+    },
+    {
+      "model": "densenet121",
+      "condition": "densenet_recipe_sensitivity_20261029",
+      "configuration_id": "sgd_lr1e1",
+      "training": {
+        "batch_size": 64,
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "lr": 0.1,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "optimizer": "sgd",
+        "weight_decay": 0.0001,
+        "momentum": 0.9,
+        "nesterov": true
+      }
+    },
+    {
+      "model": "xception",
+      "condition": "baseline_cnn_sensitivity_20261029",
+      "configuration_id": "xception__adam_lr1e3_b32_medical",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 32,
+        "optimizer": "adam",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "xception",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "training_precision": "float16",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 0
+        }
+      }
+    },
+    {
+      "model": "xception",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "xception__sgd_lr0p0045_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "lr": 0.0045,
+        "weight_decay": 1e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "momentum": 0.9,
+        "nesterov": false
+      }
+    },
+    {
+      "model": "xception",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "xception__sgd_lr0p045_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "lr": 0.045,
+        "weight_decay": 1e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "momentum": 0.9,
+        "nesterov": false
+      }
+    },
+    {
+      "model": "inception_resnet_v2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "inception_resnet_v2__rmsprop_tf_lr0p0045_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.0045,
+        "weight_decay": 4e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 1.0,
+        "centered": false
+      }
+    },
+    {
+      "model": "inception_resnet_v2",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "training_precision": "float16",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 0
+        }
+      }
+    },
+    {
+      "model": "inception_resnet_v2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "inception_resnet_v2__adam_lr1e4_b64_medical",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "adam",
+        "lr": 0.0001,
+        "weight_decay": 0,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "inception_resnet_v2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "inception_resnet_v2__rmsprop_tf_lr0p045_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.045,
+        "weight_decay": 4e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 1.0,
+        "centered": false
+      }
+    },
+    {
+      "model": "resnet18",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "resnet18__adam_lr1e3_b128_medical",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 128,
+        "optimizer": "adam",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "resnet18",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "training_precision": "float16",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 0
+        }
+      }
+    },
+    {
+      "model": "resnet18",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "resnet18__sgd_lr0p01_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "lr": 0.01,
+        "weight_decay": 0.0001,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "momentum": 0.9,
+        "nesterov": false
+      }
+    },
+    {
+      "model": "resnet18",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "resnet18__sgd_lr0p1_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "lr": 0.1,
+        "weight_decay": 0.0001,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "momentum": 0.9,
+        "nesterov": false
+      }
+    },
+    {
+      "model": "efficientnetb0",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "efficientnetb0__rmsprop_tf_lr0p0004_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.0004,
+        "weight_decay": 1e-05,
+        "schedule": {
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 0.001,
+        "centered": false
+      }
+    },
+    {
+      "model": "efficientnetb0",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "training_precision": "float16",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 0
+        }
+      }
+    },
+    {
+      "model": "efficientnetb0",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "efficientnetb0__rmsprop_tf_lr0p004_b64_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 64,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.004,
+        "weight_decay": 1e-05,
+        "schedule": {
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 0.001,
+        "centered": false
+      }
+    },
+    {
+      "model": "efficientnetb0",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "efficientnetb0__adam_lr1e4_b32_medical",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 32,
+        "optimizer": "adam",
+        "lr": 0.0001,
+        "weight_decay": 0,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "mobilenetv2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "mobilenetv2__rmsprop_tf_lr0p045_b96_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 96,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.045,
+        "weight_decay": 4e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 1.0,
+        "centered": false
+      }
+    },
+    {
+      "model": "mobilenetv2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "mobilenetv2__rmsprop_tf_lr0p0045_b96_family",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 96,
+        "optimizer": "rmsprop_tf",
+        "lr": 0.0045,
+        "weight_decay": 4e-05,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.1,
+          "patience": 3,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "min_lr": 1e-06
+        },
+        "alpha": 0.9,
+        "momentum": 0.9,
+        "eps": 1.0,
+        "centered": false
+      }
+    },
+    {
+      "model": "mobilenetv2",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.001,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "training_precision": "float16",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 0
+        }
+      }
+    },
+    {
+      "model": "mobilenetv2",
+      "condition": "baseline_cnn_hardware_20261030",
+      "configuration_id": "mobilenetv2__adam_lr1e4_b32_medical",
+      "training": {
+        "epochs": 500,
+        "drop_path_rate": null,
+        "clip_grad_norm": null,
+        "decay_policy": "all_parameters",
+        "training_precision": "float16",
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "batch_size": 32,
+        "optimizer": "adam",
+        "lr": 0.0001,
+        "weight_decay": 0,
+        "schedule": {
+          "warmup_epochs": 0,
+          "warmup_start_value": 0.0,
+          "kind": "constant"
+        },
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      }
+    },
+    {
+      "model": "swin_tiny",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "swin_tiny",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.0001,
+        "weight_decay": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "plateau",
+          "monitor": "val_loss",
+          "mode": "min",
+          "factor": 0.5,
+          "patience": 7,
+          "min_lr": 1e-07,
+          "threshold": 0.0,
+          "threshold_mode": "abs",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0
+        },
+        "epochs": 500,
+        "batch_size": 32,
+        "clip_grad_norm": null,
+        "drop_path_rate": null,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "swin_tiny",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "mobilevitv2_100",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "mobilevitv2_100",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "mobilevitv2_100",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 0.00046875,
+        "weight_decay": 0.013,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 4.6875e-05,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": null,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "tiny_vit_5m_224",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "tiny_vit_5m_224",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "tiny_vit_5m_224",
+      "training": {
+        "optimizer": "sgd",
+        "lr": 0.0001,
+        "weight_decay": 0.001,
+        "momentum": 0.9,
+        "nesterov": false,
+        "decay_policy": "all_parameters",
+        "schedule": {
+          "kind": "single_step",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "decay_after_epoch": 30,
+          "gamma": 0.9
+        },
+        "epochs": 500,
+        "batch_size": 100,
+        "clip_grad_norm": null,
+        "drop_path_rate": null,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "inception_next_tiny",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "inception_next_tiny",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "inception_next_tiny",
+      "training": {
+        "optimizer": "sgd",
+        "lr": 0.004,
+        "weight_decay": 0.0005,
+        "decay_policy": "all_parameters",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 4e-05,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": null,
+        "batch_size": 16,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16",
+        "momentum": 0.9,
+        "nesterov": false
+      }
+    },
+    {
+      "model": "deit_tiny_patch16_224",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "deit_tiny_patch16_224",
+      "training": {
+        "optimizer": "adam",
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "all_parameters",
+        "schedule": {
+          "kind": "constant",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0
+        },
+        "epochs": 500,
+        "batch_size": 32,
+        "clip_grad_norm": null,
+        "drop_path_rate": null,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "deit_tiny_patch16_224",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "slak_t",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "slak_t",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "slak_t",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 6.25e-05,
+        "weight_decay": 0.05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 1e-06,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": 0.0,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "convnext_pico",
+      "condition": "baseline_precision_fp32_20261028",
+      "configuration_id": "convnext_pico",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 6.25e-05,
+        "weight_decay": 0.05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 1e-06,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": 0.0,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float32"
+      }
+    },
+    {
+      "model": "convnext_pico",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "convnext_pico",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 6.25e-05,
+        "weight_decay": 0.05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 1e-06,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": 0.0,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "convnext_pico",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "unireplknet_p",
+      "condition": "baseline_precision_fp32_20261028",
+      "configuration_id": "unireplknet_p",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 6.25e-05,
+        "weight_decay": 0.05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 1e-06,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": 0.0,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float32"
+      }
+    },
+    {
+      "model": "unireplknet_p",
+      "condition": "baseline_adapted8_20261028",
+      "configuration_id": "unireplknet_p",
+      "training": {
+        "optimizer": "adamw",
+        "lr": 6.25e-05,
+        "weight_decay": 0.05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "decay_policy": "exclude_1d_bias_and_model_exclusions",
+        "schedule": {
+          "kind": "cosine_steps",
+          "warmup_epochs": 5,
+          "warmup_start_value": 0.0,
+          "min_lr": 1e-06,
+          "horizon_epochs": 100,
+          "after_horizon": "hold_min_lr"
+        },
+        "epochs": 500,
+        "clip_grad_norm": null,
+        "drop_path_rate": 0.0,
+        "batch_size": 64,
+        "early_stopping": {
+          "enabled": true,
+          "monitor": "val_loss",
+          "mode": "min",
+          "patience": 10,
+          "min_delta": 0.0,
+          "window": 5
+        },
+        "checkpoint_selection": {
+          "monitor": "val_loss",
+          "mode": "min",
+          "min_delta": 0.0
+        },
+        "training_precision": "float16"
+      }
+    },
+    {
+      "model": "unireplknet_p",
+      "condition": "original_common",
+      "configuration_id": "original_adamw_lr1e3",
+      "training": {
+        "optimizer": "AdamW",
+        "lr": 0.001,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "schedule": "constant",
+        "training_precision": "float16"
+      }
+    }
+  ],
+  "pmslk_fixed_retraining": {
+    "batch_size": 64,
+    "epochs": 500,
+    "drop_path_rate": null,
+    "clip_grad_norm": null,
+    "decay_policy": "all_parameters",
+    "training_precision": "float16",
+    "early_stopping": {
+      "enabled": true,
+      "monitor": "val_loss",
+      "mode": "min",
+      "patience": 10,
+      "min_delta": 0.0,
+      "window": 5
+    },
+    "checkpoint_selection": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "min_delta": 0.0
+    },
+    "lr": 0.0001,
+    "schedule": {
+      "warmup_epochs": 0,
+      "warmup_start_value": 0.0,
+      "kind": "constant"
+    },
+    "optimizer": "adamw",
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  }
+}
