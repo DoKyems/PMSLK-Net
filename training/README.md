@@ -15,7 +15,7 @@ The input root must contain the provider's original classification_task tree and
 
 ## BRISC2025 training
 
-Common-recipe test inference uses batches of 32 in FP32. Model-specific runs use the evaluation batch size in their own recipe. Keep these settings when reproducing the recorded scores. For TinyViT-5M seed 110, changing the evaluation batch to 64 changed one of the 894 predicted labels on the recorded GPU.
+Common-recipe test inference used batches of 64 for the original ten baselines. The separate FP32 evaluation of MobileNetV2, DenseNet-121, TinyViT-5M and DeiT-Tiny used batches of 32. Model-specific runs use the batch size in their own recipe. For TinyViT-5M seed 110, changing the evaluation batch from 32 to 64 changed one of the 894 predicted labels on the recorded GPU.
 
 | Experiment | Directory or entry point |
 | --- | --- |

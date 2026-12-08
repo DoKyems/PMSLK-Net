@@ -65,9 +65,13 @@ def main():
                 with zipfile.ZipFile(args.archives/r['asset']) as z: data=z.read(r['member'])
                 if hashlib.sha256(data).hexdigest()!=r['sha256']:raise ValueError('Checkpoint digest mismatch')
                 ckpt=torch.load(io.BytesIO(data),map_location='cpu',weights_only=True)
-                # The original common-recipe evaluator used batches of 32.
-                batch=32
+                # The four additional baselines used a separate evaluator.
+                from configs import brisc2025
+                additional_baselines = {'mobilenetv2', 'densenet121', 'tiny_vit_5m_224', 'deit_tiny_patch16_224'}
+                batch = 32 if modelid in additional_baselines else brisc2025.batch_size
+                torch.backends.cudnn.deterministic = modelid in additional_baselines
                 if primary and primary['condition']!='original_common':
+                    torch.backends.cudnn.deterministic = True
                     import importlib,json
                     name=primary['condition'];recipe=primary['configuration_id']
                     engine=importlib.import_module('experiments.'+name+'.run')
