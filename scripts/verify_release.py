@@ -1,12 +1,32 @@
 """Check the distributed files and reproduce the principal numerical summaries."""
 import csv
 import hashlib
+import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+FOLDERS = {
+    "data/splits": "split_membership split_counts erf_cohort",
+    "configs": "brisc_recipe_settings",
+    "results/brisc2025": ("brisc_main_model_specific brisc_supp_common brisc_recipe_seeds "
+                         "brisc_recipe_comparison brisc_model_specific_contrasts "
+                         "brisc_common_contrasts brisc_confusion_counts"),
+    "results/ablations": ("common_experiments_seeds global_pruning_stem_excluded_seeds "
+                         "global_pruning_masks filter_pruning_seeds dense_macs"),
+    "results/follow_up": "transfer_seeds transfer_summary pbc_seeds pbc_summary",
+    "results/erf": "erf_seeds",
+}
+TABLES = {name: f"{folder}/{name}.csv" for folder, names in FOLDERS.items() for name in names.split()}
+OTHER_FILES = {
+    "models/__init__.py", "data/__init__.py", "data/synthetic/__init__.py",
+    "README.md", ".gitattributes", "requirements.txt", "configs/brisc_recipes.json",
+    "docs/data_dictionary.md", "scripts/verify_release.py", "scripts/evaluate_brisc.py",
+    "data/synthetic/config.py", "data/synthetic/synthetic_data.py", "results/erf/erf_figure_mean_maps.npz",
+    "models/filter_pruning.py", "models/weight_pruning.py", "models/pmslk_model.py",
+}
 SEEDS = {1, 10, 11, 100, 110}
 
 
@@ -16,18 +36,21 @@ def require(test, message):
 
 
 def read(name):
-    with (ROOT / (name + ".csv")).open(encoding="utf-8", newline="") as stream:
+    with (ROOT / TABLES[name]).open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
 def verify_hashes():
     entries = (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines()
     seen = set()
+    expected = set(TABLES.values()) | OTHER_FILES
     for entry in entries:
         digest, name = entry.split("  ", 1)
-        require(re.fullmatch(r"[A-Za-z0-9_.-]+", name) and name not in seen, "Invalid manifest")
+        require(name in expected and name not in seen and re.fullmatch("[a-f0-9]{64}", digest),
+                f"Invalid manifest entry: {name!r}")
         require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
         seen.add(name)
+    require(seen == expected, f"Missing manifest entries: {sorted(expected - seen)}")
     return len(seen)
 
 
@@ -40,6 +63,7 @@ def verify_splits():
         digest = r["file_sha256"]
         require(re.fullmatch("[0-9a-f]{64}", digest), "Invalid file digest")
         actual[dataset, split, r["label_id"], r["class_name"]] += 1
+        require(digest not in partitions[dataset, split], f"Repeated image in {dataset}/{split}")
         partitions[dataset, split].add(digest)
     report = {(r["dataset"], r["split"], r["label_id"], r["class_name"]): int(r["images"])
               for r in read("split_counts")}
@@ -72,6 +96,43 @@ def verify_summary(seed_table, summary_table, keys, sd_suffix):
     return len(summary)
 
 
+def verify_rankings():
+    recipes = read("brisc_recipe_comparison")
+    key = lambda r: (r["model"], r["condition"], r["configuration_id"])
+    lookup = {key(r): r for r in recipes}
+    settings = json.loads((ROOT / "configs/brisc_recipes.json").read_text(encoding="utf-8"))
+    for source in (settings["brisc_candidates"], read("brisc_recipe_settings")):
+        require(len(source) == 46 and {key(r) for r in source} == set(lookup), "Recipe coverage")
+    dense = [r for r in read("common_experiments_seeds") if r["scope"] == "main_sweep"
+             and r["phase"] == "trained" and r["ratio"] == "dense"]
+    require(len(dense) == 5 and {int(r["seed"]) for r in dense} == SEEDS, "Dense seed group")
+    for table in ("brisc_main_model_specific", "brisc_supp_common"):
+        ranked = read(table)
+        required_models = {r["model"] for r in recipes} | {"PMSLK-Net before pruning"}
+        require(len(ranked) == 16 and {r["model"] for r in ranked} == required_models, table)
+        accuracies = [float(r["accuracy_mean_percent"]) for r in ranked]
+        require(accuracies == sorted(accuracies, reverse=True), f"Order in {table}")
+        for row in ranked:
+            require(int(row["n"]) == 5, table)
+            if row["model"] == "PMSLK-Net before pruning":
+                reference = {f"{m}_{label}_percent": fn([100 * float(s[m]) for s in dense])
+                             for m in ("accuracy", "macro_f1")
+                             for label, fn in (("mean", mean), ("sample_sd", stdev))}
+            else:
+                reference = lookup[key(row)]
+                if table == "brisc_main_model_specific":
+                    best = max(float(r["accuracy_mean_percent"]) for r in recipes if r["model"] == row["model"])
+                    require(abs(float(reference["accuracy_mean_percent"]) - best) < 1e-6, row["model"])
+                elif row["model"] == "PMSLK-Net 50/70":
+                    require(row["configuration_id"] == "original_adamw_lr1e3_50_70", table)
+                else:
+                    require(row["condition"] == "original_common", table)
+            for metric in ("accuracy", "macro_f1"):
+                for stat in ("mean", "sample_sd"):
+                    field = f"{metric}_{stat}_percent"
+                    require(abs(float(reference[field]) - float(row[field])) < 1e-5, f"{table}: {row['model']}")
+
+
 def verify_pruning():
     rows = read("filter_pruning_seeds")
     require(len(rows) == 20, "Unexpected filter-pruning evaluation count")
@@ -79,6 +140,7 @@ def verify_pruning():
         group = [r for r in rows if r["pair"] == pair]
         require({int(r["seed"]) for r in group} == SEEDS, pair)
         for r in group:
+            require(0 < int(r["filter_macs"]) < int(r["unstructured_dense_macs"]) == 61072221696, pair)
             for metric in ("accuracy", "macro_f1"):
                 delta = float(r["filter_" + metric + "_pct"]) - float(r["unstructured_" + metric + "_pct"])
                 require(abs(delta - float(r[metric + "_delta_pp"])) < 0.0001, pair)
@@ -86,8 +148,16 @@ def verify_pruning():
     for r in read("brisc_confusion_counts"):
         matrices[r["phase"], int(r["seed"])][r["true_label"], r["predicted_label"]] = int(r["count"])
     require(set(matrices) == {(p, s) for p in ("trained", "retrained") for s in SEEDS}, "Missing matrix")
-    for matrix in matrices.values():
+    dense_and_pruned = {(r["phase"], int(r["seed"])): r for r in read("common_experiments_seeds")
+                        if r["scope"] == "main_sweep" and r["ratio"] in ("dense", "50/70")}
+    for case, matrix in matrices.items():
         require(len(matrix) == 16 and sum(matrix.values()) == 894, "Invalid confusion matrix")
+        labels = {i for i, _ in matrix}
+        correct = sum(matrix[i,i] for i in labels)
+        macro = mean(2 * matrix[i,i] / (sum(matrix[i,j] + matrix[j,i] for j in labels)) for i in labels)
+        r = dense_and_pruned[case]
+        require(abs(correct / 894 - float(r["accuracy"])) < 1e-6 and
+                abs(macro - float(r["macro_f1"])) < 1e-6, f"Confusion-derived metrics: {case}")
 
 
 if __name__ == "__main__":
@@ -97,7 +167,8 @@ if __name__ == "__main__":
                              ("model", "condition", "configuration_id"), "sample_sd_percent")
     transfers = verify_summary("transfer_seeds", "transfer_summary", ("dataset", "model"), "sd_percent")
     pbc = verify_summary("pbc_seeds", "pbc_summary", ("model", "state"), "sd_percent")
+    verify_rankings()
     verify_pruning()
     print(f"Verified {files} file checksums and {split_rows:,} split assignments.")
     print(f"Reproduced {recipes} BRISC, {transfers} follow-up, and {pbc} PBC summaries.")
-    print("Verified the paired pruning differences and BRISC confusion-matrix totals.")
+    print("Verified both 16-row BRISC tables, pruning differences, MAC ordering and confusion-derived metrics.")
