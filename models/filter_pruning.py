@@ -9,14 +9,16 @@ WIDTHS = (32, 64, 128)
 
 
 def removal_counts(percentages):
+    percentages = tuple(percentages)
+    if len(percentages) != 2 or any(type(p) is not int or not 0 < p < 100 for p in percentages):
+        raise ValueError("Pass integer percentages for the 9x9 and 15x15 branches")
     counts = {k: tuple((w*p+50)//100 for w in WIDTHS) for k,p in zip((9,15), percentages)}
     if not all(0 < n < w for group in counts.values() for n,w in zip(group, WIDTHS)):
         raise ValueError("Each tested regional branch must retain at least one filter")
     return counts
 
 
-def parameter_count(removed):
-    total = 10_845_028
+def parameter_count(removed, total=10_845_028):
     for i, (inputs, output) in enumerate(zip((96, 96, 192), (96, 192, 384))):
         for kernel, counts in removed.items():
             total -= counts[i] * (inputs * kernel**2 + 2 + output)
@@ -52,23 +54,35 @@ def compact(dense, channels, removed_counts):
             assert keep == sorted(set(keep)) and 0 <= keep[0] <= keep[-1] < width
             assert len(keep) == width - removed_counts[kernel][i]
             narrowed = nn.Conv2d(conv.in_channels, len(keep), conv.kernel_size,
-                                 stride=conv.stride, padding=conv.padding, bias=False)
+                                 stride=conv.stride, padding=conv.padding, bias=False,
+                                 device=conv.weight.device, dtype=conv.weight.dtype)
             narrowed.weight.copy_(conv.weight[keep])
-            norm = nn.BatchNorm2d(len(keep), eps=bn.eps, momentum=bn.momentum)
+            narrowed.weight.requires_grad_(conv.weight.requires_grad)
+            narrowed.train(conv.training)
+            norm = nn.BatchNorm2d(len(keep), eps=bn.eps, momentum=bn.momentum,
+                                  device=bn.weight.device, dtype=bn.weight.dtype)
             norm.load_state_dict({k: v[keep] if v.ndim else v for k, v in bn.state_dict().items()})
+            norm.weight.requires_grad_(bn.weight.requires_grad)
+            norm.bias.requires_grad_(bn.bias.requires_grad)
+            norm.train(bn.training)
             branch[0], branch[1] = narrowed, norm
             columns.extend(branch_index * width + index for index in keep)
         fusion = block.proj[0]
-        narrowed = nn.Conv2d(len(columns), fusion.out_channels, 1, stride=fusion.stride, bias=False)
+        narrowed = nn.Conv2d(len(columns), fusion.out_channels, 1, stride=fusion.stride, bias=False,
+                             device=fusion.weight.device, dtype=fusion.weight.dtype)
         narrowed.weight.copy_(fusion.weight[:, columns])
+        narrowed.weight.requires_grad_(fusion.weight.requires_grad)
+        narrowed.train(fusion.training)
         block.proj[0] = narrowed
-    assert sum(p.numel() for p in model.parameters()) == parameter_count(removed_counts)
+    original_count = sum(p.numel() for p in dense.parameters())
+    assert sum(p.numel() for p in model.parameters()) == parameter_count(removed_counts, original_count)
     return model
 
 
 @torch.no_grad()
 def verify_compaction(dense, model, channels, images):
     """An independent reference zeros discarded outputs *after* BN and GELU."""
+    modes = [(module, module.training) for net in (dense, model) for module in net.modules()]
     masks = []
     for i, stage in enumerate(dense.stages):
         for kernel in (9, 15):
@@ -107,3 +121,5 @@ def verify_compaction(dense, model, channels, images):
         torch.backends.cuda.matmul.allow_tf32 = matmul_tf32
         for hook in masks:
             hook.remove()
+        for module, training in modes:
+            module.training = training
