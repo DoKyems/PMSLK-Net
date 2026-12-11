@@ -72,7 +72,7 @@ python scripts/verify_release.py
 python training/get_checkpoint.py --experiment main_sweep --model MSLKNet --condition 50/70 --stage retrained --seed 1
 ```
 
-Download the indicated archive from [GitHub Releases](https://github.com/DoKyems/PMSLK-Net-CMIG/releases) into a local `weights/` directory. The extraction command verifies both the archive and checkpoint digests.
+Download the indicated archive from [GitHub Releases](https://github.com/DoKyems/PMSLK-Net/releases) into a local `weights/` directory. The extraction command verifies both the archive and checkpoint digests.
 
 ```shell
 python training/get_checkpoint.py --experiment main_sweep --model MSLKNet --condition 50/70 --stage retrained --seed 1 --archives weights --output pmslk-50-70-seed1.pt
